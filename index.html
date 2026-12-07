@@ -201,6 +201,7 @@ function makeDefaultState(){
     age:null,
     goal:null,
     done:0,
+    c2FirstScore:null,
     honestOk:false,
     days:{},
     stats:{soHocSinh:0,tongNgayKhongXem:0,tongLuotNgay:0,tongPhimDaLoc:0,tongPhutDaGiam:0},
@@ -226,6 +227,7 @@ function normalizeState(raw){
     age:age,
     goal:goal,
     done:Number(raw.done)||0,
+    c2FirstScore:(raw.c2FirstScore!==undefined&&raw.c2FirstScore!==null&&raw.c2FirstScore!=="")?Number(raw.c2FirstScore):null,
     honestOk:typeof raw.honestOk==="boolean"?raw.honestOk:Object.keys(days).length>0,
     days:days,
     stats:{
@@ -509,12 +511,14 @@ function pickGrade(g){
   const aw=$("#ageWrap");if(aw)aw.hidden=false;
   document.querySelectorAll(".age-btn").forEach((b,i)=>b.classList.toggle("a",[15,16,17,18][i]===S.age));
   renderC1Body();
+  trackStage(1);
 }
 
 function pickAge(a){
   S.age=Number(a);save();snd.whoosh();
   document.querySelectorAll(".age-btn").forEach((b,i)=>b.classList.toggle("a",[15,16,17,18][i]===S.age));
   renderC1Body();
+  trackStage(1);
 }
 
 function renderC1Body(){
@@ -528,7 +532,7 @@ function renderC1Body(){
   </div>
   <p style="font-size:15.5px;font-weight:700;margin:12px 0 4px">Chạm vào từng thẻ nhãn để lật xem quy định chi tiết:</p>
   ${flips(age)}
-  <div class="note">${NOTE}</div>
+  <div class="note">${NOTE}<br><span style="display:block;margin-top:6px;color:var(--mut)">🔒 Hệ thống ghi nhận ẩn danh tiến độ các chặng theo mã <b>${S.id}</b> để phục vụ thống kê nghiên cứu.</span></div>
   <button class="btn" onclick="navGo('c2')">Sang Chặng 2: Thực hành soi 10 phim ngắn AI →</button>
   ${pager("","", "Chặng 1/4", "Tiến tới Chặng 2", "c2", "")}`;
 }
@@ -638,8 +642,20 @@ function afterC2(){go(S.done>=3?"home":"c3")}
 
 function end2(){
   const score=masteredCount(), total=SCENARIOS.length, pass=score>=7;
-  if(pass){snd.win();confetti();if(S.done<2)S.done=2;save()}
-  else snd.bad();
+  if(!Q.retryMode&&(S.c2FirstScore===null||S.c2FirstScore===undefined)){
+    S.c2FirstScore=score;
+  }
+  const firstSc=(S.c2FirstScore!==null&&S.c2FirstScore!==undefined)?S.c2FirstScore:score;
+  if(pass){
+    snd.win();confetti();
+    if(S.done<2)S.done=2;
+    save();
+    trackStage(2,{diemC2LanDau:firstSc,diemC2SauSua:score,datChang2:true});
+  }else{
+    snd.bad();
+    save();
+    trackStage(S.done>=2?2:1,{diemC2LanDau:firstSc,diemC2SauSua:score,datChang2:false});
+  }
 
   const wrongHtml=Q.wrong.length
     ?`<div class="wrong-list"><b>Các phim bạn vừa chọn chưa đúng (${Q.wrong.length} câu):</b><ul>${Q.wrong.map(w=>`<li><b>Phim ${w.num} (${w.label}):</b> ${w.title} → <i>${w.need}</i></li>`).join("")}</ul></div>`
@@ -754,7 +770,7 @@ function startCh(){
     S.goal=n;
   }
   if(!S.goal||S.goal<5||S.goal>180){alert("Hãy chọn hoặc tự điền mục tiêu giảm giờ (từ 5 đến 180 phút/ngày).");return}
-  S.done=3;save();snd.win();confetti();setTimeout(()=>go("home"),650);
+  S.done=3;save();trackStage(3);snd.win();confetti();setTimeout(()=>go("home"),650);
 }
 
 /* ===== CHẶNG 4: THỬ THÁCH 5 NGÀY (CAM KẾT TRUNG THỰC + 2 PHẦN NỔI BẬT + MỤC KHÔNG XEM PHIM NÀO + TỰ LƯU & GHI ĐÈ) ===== */
@@ -798,7 +814,7 @@ function pickDay(d){
 function acceptHonest(){
   const cb=$("#honestCb");
   if(!cb||!cb.checked){alert("Bạn hãy tích vào ô cam kết trung thực trước khi mở khóa bảng điểm danh nhé!");return}
-  S.honestOk=true;save();snd.ok();draw();
+  S.honestOk=true;save();trackStage(4,{camKetC4:true});snd.ok();draw();
 }
 
 function draw(){
@@ -1029,8 +1045,30 @@ function buildPayload(d){
     khongXemPhimAI:isNW,
     soPhimDaLoc:isNW?0:(Number(rec.soPhimDaLoc)||0),
     phutGiamThucTe:phut,
-    ketQuaGiamGio:calcKetQua(phut,isNW)
+    ketQuaGiamGio:calcKetQua(phut,isNW),
+    doTuoi:Number(S.age)||0,
+    diemC2LanDau:(S.c2FirstScore!==null&&S.c2FirstScore!==undefined)?S.c2FirstScore:"",
+    camKetC4:Boolean(S.honestOk),
+    soNgayDaLuu:tot().doneDays
   };
+}
+
+function trackStage(stageNum,extra){
+  if(DEMO||!S||!S.id)return;
+  const t=tot();
+  const payload=Object.assign({
+    action:"progress",
+    maAnDanh:S.id,
+    khoiLop:String(S.grade||""),
+    doTuoi:Number(S.age)||0,
+    changMax:Math.max(Number(S.done)||0,Number(stageNum)||1),
+    mucTieuGiamPhut:Number(S.goal)||0,
+    camKetC4:Boolean(S.honestOk),
+    soNgayDaLuu:t.doneDays
+  },extra||{});
+  try{
+    fetch(API_URL,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).catch(()=>{});
+  }catch(e){}
 }
 
 function flushAutoSave(){
