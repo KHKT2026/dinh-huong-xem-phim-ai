@@ -1016,7 +1016,8 @@ function buildPayload(d){
     ngayThu:d,
     soPhimDaLoc:Number(rec.soPhimDaLoc)||0,
     phutGiamThucTe:phut,
-    ketQuaGiamGio:calcKetQua(phut)
+    ketQuaGiamGio:calcKetQua(phut),
+    khongXemPhimAI:Boolean(rec.khongXemPhimAI)
   };
 }
 
