@@ -5,147 +5,172 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>XEM PHIM AI CHUẨN TUỔI – Soi nhãn · Lọc thuật toán · Giảm giờ xem</title>
 <style>
-:root{--bg:#F4F6FB;--ink:#1E293B;--mut:#64748B;--pri:#4F46E5;--cy:#06B6D4;--ok:#10B981;--ok-bg:#ECFDF5;--warn:#F59E0B;--bad:#EF4444;--bad-bg:#FEF2F2;--card:#fff;--line:#E2E8F0}
+:root{--bg:#F4F6FB;--ink:#1E293B;--mut:#475569;--pri:#4F46E5;--cy:#06B6D4;--ok:#10B981;--ok-bg:#ECFDF5;--warn:#F59E0B;--bad:#EF4444;--bad-bg:#FEF2F2;--card:#fff;--line:#E2E8F0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#dfe4f1;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)}
+[hidden]{display:none!important}
+html,body{margin:0;background:#dfe4f1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:16px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit}
 #app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 30px #0002}
-header{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(120deg,var(--pri),var(--cy));color:#fff;position:sticky;top:0;z-index:20}
-header h1{font-size:clamp(14px,4.3vw,16px);white-space:nowrap;margin:0;flex:1;line-height:1.25}
-header small{display:block;white-space:normal;font-weight:400;opacity:.92;font-size:12.5px}
-.ib{border:0;background:#ffffff30;color:#fff;border-radius:12px;width:38px;height:38px;font-size:18px;cursor:pointer}
-main{flex:1;padding:14px 14px calc(92px + env(safe-area-inset-bottom,0px))}
-h2{font-size:22px;margin:6px 0 6px;line-height:1.3}
-h3{font-size:17.5px;margin:0 0 6px;line-height:1.35}
-p{line-height:1.55;margin:7px 0;font-size:16px}
-.card{background:var(--card);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 2px 10px #1e293b10}
-.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 14px;font-size:17px;font-weight:700;color:#fff;background:var(--pri);margin:10px 0;min-height:54px;cursor:pointer;text-align:center}
+header{display:flex;align-items:center;gap:8px;padding:calc(11px + env(safe-area-inset-top,0px)) 14px 11px;background:linear-gradient(120deg,var(--pri),var(--cy));color:#fff;position:sticky;top:0;z-index:20}
+header h1{font-size:17px;margin:0;flex:1;line-height:1.25;letter-spacing:.2px}
+header small{display:block;font-weight:500;opacity:.95;font-size:12.5px;margin-top:2px}
+.ib{border:0;background:#ffffff30;color:#fff;border-radius:12px;width:40px;height:40px;font-size:19px;cursor:pointer;flex-shrink:0}
+main{flex:1;padding:14px 14px 96px}
+h2{font-size:21.5px;margin:6px 0 8px;line-height:1.3}
+h3{font-size:17.5px;margin:0 0 8px;line-height:1.35}
+p{line-height:1.58;margin:6px 0;font-size:16px}
+.card{background:var(--card);border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 2px 10px #1e293b10}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16.5px;font-weight:700;color:#fff;background:var(--pri);margin:8px 0;min-height:52px;cursor:pointer;text-align:center;line-height:1.32}
 .btn.g{background:var(--ok)}.btn.r{background:var(--bad)}.btn.d{background:#991B1B}.btn.o{background:#fff;color:var(--pri);border:2px solid var(--pri)}
-.btn small{display:block;font-size:13.5px;font-weight:500;opacity:.92;margin-top:2px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.hero{background:linear-gradient(135deg,#EEF2FF,#ECFEFF);border:1.5px solid #C7D2FE;border-radius:18px;padding:14px;margin:6px 0 10px}
-.hero b.tag{display:inline-block;background:var(--pri);color:#fff;font-size:13px;padding:3px 9px;border-radius:99px;margin-bottom:6px}
-.guide{background:#FFFBEB;border:1.5px solid #FCD34D;color:#78350F;border-radius:14px;padding:12px 13px;font-size:15px;line-height:1.55;margin:10px 0}
-.guide summary{font-size:16px;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.btn small{display:block;font-size:13.5px;font-weight:500;opacity:.95;margin-top:3px}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+.hero{background:linear-gradient(135deg,#EEF2FF,#ECFEFF);border:1.5px solid #C7D2FE;border-radius:18px;padding:15px;margin:6px 0 11px}
+.hero b.tag{display:inline-block;background:var(--pri);color:#fff;font-size:13.5px;padding:5px 11px;border-radius:99px;margin-bottom:8px}
+.guide{background:#FFFBEB;border:1.5px solid #FCD34D;color:#78350F;border-radius:14px;padding:13px 14px;font-size:15px;line-height:1.58;margin:10px 0}
+.guide summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:15.5px}
 .guide summary::-webkit-details-marker{display:none}
-.guide ol{margin:8px 0 0;padding-left:18px}
-.guide li{margin:4px 0}
-.note{background:#EEF2FF;border-left:5px solid var(--pri);border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.5;margin:10px 0}
-.honest-box{background:linear-gradient(135deg,#FEFCE8,#FFFBEB);border:2px solid #F59E0B;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #f59e0b22}
-.honest-box h3{color:#92400E;margin-bottom:6px}
-.honest-box p{color:#78350F;font-size:15px}
-.honest-check{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid #FCD34D;border-radius:12px;padding:10px 12px;margin:10px 0;cursor:pointer;font-size:15px;font-weight:700;color:var(--ink);line-height:1.45}
-.honest-check input{width:24px;height:24px;margin-top:2px;accent-color:var(--pri);flex-shrink:0}
-.honest-bar{background:#FFFBEB;border:1.5px solid #FCD34D;color:#78350F;border-radius:12px;padding:9px 12px;font-size:14.5px;line-height:1.5;margin:8px 0}
+.guide ol{margin:8px 0 0;padding-left:20px}
+.guide li{margin:7px 0}
+.note{background:#EEF2FF;border-left:5px solid var(--pri);border-radius:12px;padding:13px 14px;font-size:15px;line-height:1.58;margin:10px 0}
+.warn-link{background:linear-gradient(135deg,#FEF2F2,#FFF7ED);border:1.5px solid #F87171;border-left:5px solid #DC2626;border-radius:14px;padding:13px 14px;margin:10px 0;font-size:15px;line-height:1.58;color:#7F1D1D}
+.warn-link b.wt{display:block;font-size:16px;margin-bottom:5px;color:#991B1B}
+.golden-box{background:linear-gradient(135deg,#EEF2FF,#ECFEFF);border:2px solid #4F46E5;border-radius:18px;padding:14px 15px;margin:11px 0;box-shadow:0 3px 12px #4f46e51a}
+.golden-box h3{color:#312E81;margin:0 0 8px}
+.golden-box ul{margin:0;padding-left:20px;font-size:15px;line-height:1.58;color:var(--ink)}
+.golden-box li{margin:6px 0}
+.habit-box{background:linear-gradient(135deg,#ECFDF5,#FEFCE8);border:2px solid #10B981;border-radius:16px;padding:13px 14px;margin:0 0 12px;color:#065F46;font-size:15px;line-height:1.58}
+.habit-box b.ht{display:block;font-size:16.5px;color:#047857;margin-bottom:5px}
+.habit-tip{background:#F0FDF4;border-left:4px solid #10B981;border-radius:10px;padding:9px 11px;margin:10px 0 4px;font-size:14.5px;line-height:1.5;color:#065F46}
+.honest-box{background:linear-gradient(135deg,#FEFCE8,#FFFBEB);border:2px solid #F59E0B;border-radius:18px;padding:15px;margin:10px 0;box-shadow:0 3px 12px #f59e0b22}
+.honest-box h3{color:#92400E;margin-bottom:8px}
+.honest-box p{color:#78350F;font-size:15.5px}
+.honest-check{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid #FCD34D;border-radius:12px;padding:13px;margin:10px 0;cursor:pointer;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.48}
+.honest-check input{width:22px;height:22px;margin-top:2px;accent-color:var(--pri);flex-shrink:0}
+.honest-bar{background:#FFFBEB;border:1.5px solid #FCD34D;color:#78350F;border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.52;margin:8px 0}
 .grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
-.gr{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 6px;font-size:17px;font-weight:800;cursor:pointer;color:var(--ink)}
-.gr small{color:var(--mut);font-weight:500;font-size:13px}
+.gr{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 6px;font-size:16.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.gr small{color:var(--mut);font-weight:600;font-size:13.5px}
 .gr.a{border-color:var(--pri);background:#EEF2FF;color:var(--pri)}
 .age-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
-.age-btn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:13px 4px;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer}
+.age-btn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 4px;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer}
 .age-btn.a{border-color:var(--pri);background:var(--pri);color:#fff}
-.bar{display:flex;border-radius:12px;overflow:hidden;margin:8px 0;min-height:48px}
-.bar div{flex:1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;padding:4px;text-align:center;color:#fff;transition:background .4s,flex .4s}
+.bar{display:flex;border-radius:12px;overflow:hidden;margin:10px 0;height:50px}
+.bar div{flex:1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15.5px;color:#fff;transition:background .4s,flex .4s}
 .bar .y{background:var(--ok)}.bar .n{background:var(--bad)}
-.legend{display:flex;justify-content:space-between;gap:6px;font-size:14px;font-weight:700}
-/* 6 thẻ nhãn tô màu theo độ tuổi */
+.legend{display:flex;justify-content:space-between;font-size:14.5px;font-weight:700;gap:6px}
+/* 6 thẻ nhãn lưới 2 cột chữ lớn dễ đọc */
 .flips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
-.fl{perspective:700px;height:210px;cursor:pointer}
+.fl{perspective:800px;height:204px;cursor:pointer}
 .fi{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .fl.on .fi{transform:rotateY(180deg)}
-.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:7px;text-align:center;flex-direction:column}
-.ff{color:#fff;font-size:32px;font-weight:900;box-shadow:0 3px 10px #0001}
-.ff small{font-size:13px;font-weight:600;margin-top:3px;opacity:.95}
-.ff .st{font-size:12.5px;font-weight:800;background:#ffffff30;border-radius:99px;padding:2px 7px;margin-top:7px}
+.ff,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;flex-direction:column}
+.ff{color:#fff;font-size:32px;font-weight:700;box-shadow:0 3px 10px #0001}
+.ff small{font-size:13.5px;font-weight:600;margin-top:4px;opacity:.96;line-height:1.28}
+.ff .st{font-size:12.5px;font-weight:700;background:#ffffff30;border-radius:99px;padding:4px 10px;margin-top:8px}
 .fl.is-ok .ff{background:linear-gradient(145deg,#059669,#10B981)}
 .fl.is-no .ff{background:linear-gradient(145deg,#DC2626,#EF4444)}
 .fl.is-ban .ff{background:linear-gradient(145deg,#7F1D1D,#B91C1C)}
-.fb{background:#fff;transform:rotateY(180deg);font-size:12.5px;line-height:1.35;color:var(--ink);justify-content:space-between;padding:8px 6px}
+.fb{background:#fff;transform:rotateY(180deg);font-size:13.5px;line-height:1.42;color:var(--ink);justify-content:center;gap:4px;padding:10px 9px}
 .fl.is-ok .fb{border:2.5px solid var(--ok);background:var(--ok-bg)}
 .fl.is-no .fb{border:2.5px solid var(--bad);background:var(--bad-bg)}
 .fl.is-ban .fb{border:2.5px solid #991B1B;background:#FEF2F2}
-.fb b{font-size:14px;display:block;margin-bottom:2px}
+.fb b{font-size:14px;display:block}
 /* video mô phỏng chặng 2 */
-.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14.5px;margin-bottom:8px;gap:6px;flex-wrap:wrap}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;margin-bottom:8px;gap:6px;flex-wrap:wrap}
 .pill{background:#fff;border-radius:99px;padding:6px 11px;box-shadow:0 1px 4px #0001}
-.vwrap{position:relative;width:min(100%,248px);aspect-ratio:9/16;margin:0 auto;background:#0F172A;border-radius:22px;overflow:hidden;border:4px solid #334155;box-shadow:0 8px 24px #0F172A44;transition:border-color .3s,box-shadow .3s}
+.pill.retry{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+.vwrap{position:relative;width:min(100%,268px);aspect-ratio:9/16;margin:0 auto;background:#0F172A;border-radius:22px;overflow:hidden;border:4px solid #334155;box-shadow:0 8px 24px #0F172A44;transition:border-color .3s,box-shadow .3s}
 .vwrap.ok-b{border-color:var(--ok);box-shadow:0 0 0 4px #10b98144}
 .vwrap.no-b{border-color:var(--bad);box-shadow:0 0 0 4px #ef444444}
 .vwrap svg.sc{position:absolute;inset:0;width:100%;height:100%}
 .vwrap.out{animation:fade .85s forwards}.vwrap.swipe{animation:swp .55s forwards}
 @keyframes fade{to{opacity:.18;filter:blur(3px) grayscale(.8)}}
 @keyframes swp{to{transform:translateY(-108%)}}
-.hid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13.5px;text-align:center;padding:12px;background:#0F172Acc;z-index:8;animation:pop .35s}
+.hid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15.5px;text-align:center;padding:12px;background:#0F172Acc;z-index:8;animation:pop .35s}
 @keyframes pop{from{opacity:0;transform:scale(.85)}}
 .prog{position:absolute;left:0;bottom:0;height:4px;background:#fff;width:0;animation:pg 12s linear infinite;z-index:6}
 @keyframes pg{to{width:100%}}
-.side{position:absolute;right:6px;bottom:92px;display:flex;flex-direction:column;gap:11px;color:#fff;font-size:10px;text-align:center;z-index:5}
-.side span{font-size:19px;display:block}
-.cap{position:absolute;left:8px;right:46px;bottom:10px;color:#fff;font-size:12.5px;line-height:1.35;z-index:5;text-shadow:0 1px 3px #000}
+.side{position:absolute;right:6px;bottom:94px;display:flex;flex-direction:column;gap:11px;color:#fff;font-size:11px;text-align:center;z-index:5}
+.side span{font-size:20px;display:block}
+.cap{position:absolute;left:8px;right:46px;bottom:10px;color:#fff;font-size:12.5px;line-height:1.4;z-index:5;text-shadow:0 1px 3px #000}
 .cap u{color:#7dd3fc;text-decoration:none;font-weight:700;cursor:pointer;padding:2px 0}
-.ailab{position:absolute;z-index:5;font-size:9px}
-.ring{position:absolute;left:2px;top:2px;width:96px;height:30px;border:3px solid var(--bad);border-radius:99px;z-index:9;animation:pl 1s infinite}
+.ailab{position:absolute;z-index:5;font-size:10.5px}
+.ring{position:absolute;left:2px;top:2px;width:102px;height:32px;border:3px solid var(--bad);border-radius:99px;z-index:9;animation:pl 1s infinite}
 @keyframes pl{50%{box-shadow:0 0 0 8px #ef444455}}
-.agebadge{position:absolute;top:8px;right:8px;z-index:5;background:#fff;color:#111;font-weight:900;border-radius:6px;padding:2px 7px;font-size:11.5px;box-shadow:0 1px 4px #0004}
-.blur-ov{position:absolute;inset:0;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);background:#0f172a44;display:flex;align-items:center;justify-content:center;z-index:4;padding:18px}
-.blur-box{background:#0f172acc;border:1px solid #ffffff40;color:#fff;border-radius:12px;padding:8px 10px;font-size:11px;text-align:center;line-height:1.35}
-.marquee-bar{position:absolute;left:0;right:0;bottom:62px;background:#DC2626ee;color:#FEF08A;font-size:10px;font-weight:900;padding:4px 0;white-space:nowrap;overflow:hidden;z-index:6;border-top:1px solid #FDE047;border-bottom:1px solid #FDE047}
+.agebadge{position:absolute;top:8px;right:8px;z-index:5;background:#fff;color:#111;font-weight:700;border-radius:6px;padding:4px 8px;font-size:12.5px;box-shadow:0 1px 4px #0004}
+.blur-ov{position:absolute;inset:0;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);background:#0f172a44;display:flex;align-items:center;justify-content:center;z-index:4;padding:16px}
+.blur-box{background:#0f172acc;border:1px solid #ffffff40;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;text-align:center;line-height:1.42}
+.pin-cmt{position:absolute;left:8px;right:44px;bottom:66px;z-index:6;background:#1e293bee;border:1px solid #F59E0B;color:#FEF08A;border-radius:9px;padding:6px 8px;font-size:11px;line-height:1.35;font-weight:700;box-shadow:0 2px 8px #0006}
+.marquee-bar{position:absolute;left:0;right:0;bottom:66px;background:#DC2626ee;color:#FEF08A;font-size:12px;font-weight:700;padding:5px 0;white-space:nowrap;overflow:hidden;z-index:6;border-top:1px solid #FDE047;border-bottom:1px solid #FDE047}
 .marquee-bar span{display:inline-block;padding-left:100%;animation:mq 7.5s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
-.loto-chip{position:absolute;left:8px;top:38px;z-index:6;background:#FACC15;color:#7F1D1D;font-size:9px;font-weight:900;padding:2px 6px;border-radius:6px;animation:blink 1.1s infinite}
+.loto-chip{position:absolute;left:8px;top:42px;z-index:6;background:#FACC15;color:#7F1D1D;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;animation:blink 1.1s infinite}
 @keyframes blink{50%{opacity:.4}}
-.fb2{border-radius:14px;padding:13px 14px;margin:10px 0;font-size:15.5px;line-height:1.55;animation:pop .25s}
+.fb2{border-radius:14px;padding:13px 15px;margin:10px 0;font-size:15.5px;line-height:1.58;animation:pop .25s}
 .fb2.ok{background:#D1FAE5;border:1.5px solid var(--ok)}.fb2.no{background:#FEE2E2;border:1.5px solid var(--bad)}
-.fb2 .law{margin-top:6px;padding-top:6px;border-top:1px dashed #0002;font-size:14px;color:#334155}
+.fb2 .law{margin-top:8px;padding-top:8px;border-top:1px dashed #0002;font-size:14px;color:#334155}
 .float{animation:fl 3s ease-in-out infinite alternate}@keyframes fl{to{transform:translateY(-12px)}}
 .bob{animation:fl 1.2s ease-in-out infinite alternate}
 .flash{animation:fs 2.5s infinite}@keyframes fs{0%,88%,100%{opacity:0}90%,96%{opacity:.9}}
 /* chặng 3 & 4 */
-.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;border:0;font-size:15px;padding:13px 8px;border-radius:12px;background:#fff;font-weight:700;color:var(--mut);cursor:pointer}.tabs .a{background:var(--pri);color:#fff}
-.phone{width:200px;height:268px;margin:8px auto;border:5px solid #0F172A;border-radius:26px;background:#fff;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-weight:700;font-size:14.5px}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;border:0;padding:12px;border-radius:12px;background:#fff;font-weight:700;font-size:15.5px;color:var(--mut);cursor:pointer}.tabs .a{background:var(--pri);color:#fff}
+.phone{width:220px;height:275px;margin:8px auto;border:5px solid #0F172A;border-radius:26px;background:#fff;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-weight:700;font-size:16.5px}
 .dot{position:absolute;width:26px;height:26px;border-radius:50%;background:#EF4444aa;animation:pl 1s infinite;right:20px;top:28px}
 .menu{position:absolute;bottom:20px;left:12px;right:12px;background:#fff;border-radius:14px;box-shadow:0 4px 20px #0005;overflow:hidden;z-index:8;color:#111}
-.menu button{display:block;width:100%;border:0;background:#fff;padding:14px;font-size:15.5px;font-weight:700;border-bottom:1px solid var(--line);cursor:pointer}
+.menu button{display:block;width:100%;border:0;background:#fff;padding:14px;font-size:16px;font-weight:700;border-bottom:1px solid var(--line);cursor:pointer}
 .goals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.gl{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 6px;font-size:16px;font-weight:800;text-align:center;cursor:pointer;color:var(--ink)}
+.gl{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 6px;font-size:15.5px;font-weight:700;text-align:center;cursor:pointer;color:var(--ink)}
 .gl.a{border-color:var(--pri);background:#EEF2FF;color:var(--pri)}
-.custom-row{display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
-.custom-row label{font-size:14.5px;font-weight:700;color:var(--mut);flex:1}
-.num-in{width:96px;border:2px solid var(--line);border-radius:10px;padding:9px 8px;font-size:18px;font-weight:800;text-align:center;color:var(--ink);background:#fff}
+.custom-row{display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1.5px solid var(--line);border-radius:12px;padding:10px 11px}
+.custom-row label{font-size:15px;font-weight:700;color:var(--mut);flex:1}
+.num-in{width:94px;border:2px solid var(--line);border-radius:10px;padding:8px;font-size:18px;font-weight:700;text-align:center;color:var(--ink);background:#fff}
 .num-in:focus{outline:none;border-color:var(--pri)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.stats b{display:block;font-size:27px;color:var(--pri)}.stats span{font-size:13px;color:var(--mut)}
+.stats b{display:block;font-size:26px;color:var(--pri)}.stats span{font-size:13.5px;color:var(--mut);line-height:1.35;display:block}
 .days{display:flex;justify-content:space-between;margin:10px 0;gap:6px}
-.dy{flex:1;height:56px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;position:relative;cursor:pointer;color:var(--ink)}
+.dy{flex:1;height:54px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px;position:relative;cursor:pointer;color:var(--ink)}
 .dy.a{border-color:var(--pri);background:var(--pri);color:#fff}
-.dy.d::after{content:"✓";position:absolute;top:-7px;right:-4px;background:var(--ok);color:#fff;border-radius:50%;width:20px;height:20px;line-height:20px;font-size:11px;box-shadow:0 1px 4px #0002}
-/* 2 thẻ nổi bật ở Chặng 4 */
-.p1-card{background:linear-gradient(180deg,#FFF7ED,#FFFFFF);border:2px solid #FB923C;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #ea580c18}
-.p2-card{background:linear-gradient(180deg,#ECFDF5,#FFFFFF);border:2px solid #10B981;border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 3px 12px #05966918}
-.sec-tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.3px;padding:3px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.dy.d::after{content:"✓";position:absolute;top:-7px;right:-4px;background:var(--ok);color:#fff;border-radius:50%;width:21px;height:21px;line-height:21px;font-size:12px;box-shadow:0 1px 4px #0002}
+/* 2 thẻ nổi bật ở Chặng 4 + mục không xem phim nào */
+.p1-card{background:linear-gradient(180deg,#FFF7ED,#FFFFFF);border:2px solid #FB923C;border-radius:18px;padding:15px;margin:10px 0;box-shadow:0 3px 12px #ea580c18;transition:opacity .25s}
+.p2-card{background:linear-gradient(180deg,#ECFDF5,#FFFFFF);border:2px solid #10B981;border-radius:18px;padding:15px;margin:10px 0;box-shadow:0 3px 12px #05966918;transition:opacity .25s}
+.p1-card.dim,.p2-card.dim{opacity:.58}
+.sec-tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.3px;padding:5px 11px;border-radius:99px;margin-bottom:8px;color:#fff}
 .p1-card .sec-tag{background:#EA580C}
 .p2-card .sec-tag{background:#059669}
+.no-watch-card{background:linear-gradient(135deg,#F0FDF4,#ECFEFF);border:2px dashed #0D9488;border-radius:16px;padding:13px 14px;margin:10px 0}
+.no-watch-card.on{border-style:solid;background:linear-gradient(135deg,#CCFBF1,#DCFCE7);box-shadow:0 3px 12px #0d948825}
+.nw-btn{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;color:#115E59;font-size:16px;font-weight:700;line-height:1.42}
+.nw-box{width:24px;height:24px;border-radius:7px;border:2px solid #0D9488;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;color:#fff}
+.no-watch-card.on .nw-box{background:#0D9488}
+.nw-sub{font-size:14.5px;color:#134E4A;margin:6px 0 0;line-height:1.5}
 .cnt{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0}
-.cnt button{width:56px;height:56px;border-radius:50%;border:0;color:#fff;font-size:26px;font-weight:700;cursor:pointer}
+.cnt button{width:50px;height:50px;border-radius:50%;border:0;color:#fff;font-size:27px;font-weight:700;cursor:pointer}
 .p1-card .cnt button{background:#EA580C}
 .p2-card .cnt button{background:#059669}
-.cnt .num-big{width:96px;height:56px;border:2px solid var(--line);border-radius:14px;font-size:30px;font-weight:900;text-align:center;color:var(--ink);background:#fff}
-.qchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.qchip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:10px 14px;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer}
+.cnt .num-big{width:88px;height:50px;border:2px solid var(--line);border-radius:14px;font-size:28px;font-weight:700;text-align:center;color:var(--ink);background:#fff}
+.qchips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.qchip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 13px;font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer}
 .p1-card .qchip.a{border-color:#EA580C;background:#EA580C;color:#fff}
 .p2-card .qchip.a{border-color:#059669;background:#059669;color:#fff}
 .p2-card .qchip.hi{border-color:#059669;color:#047857;background:#D1FAE5}
 .p2-card .qchip.hi.a{background:#059669;color:#fff}
-.p2-res{font-size:14.5px;font-weight:700;padding:7px 10px;border-radius:10px;background:#F1F5F9;color:#334155;margin-top:8px;text-align:center}
+.p2-res{font-size:14.5px;font-weight:700;padding:10px 12px;border-radius:10px;background:#F1F5F9;color:#334155;margin-top:8px;text-align:center;line-height:1.48}
 .p2-res.ok{background:#D1FAE5;color:#065F46}
 .p2-res.part{background:#FEF3C7;color:#92400E}
-.auto-st{font-size:14px;text-align:center;padding:6px 10px;border-radius:10px;background:#EEF2FF;color:#3730A3;margin:4px 0 8px;min-height:28px;display:flex;align-items:center;justify-content:center}
-.wrong-list{text-align:left;background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;padding:11px 13px;margin:10px 0;font-size:14.5px;line-height:1.55}
-.wrong-list li{margin:4px 0}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px #0002;z-index:30}
+.auto-st{font-size:14px;text-align:center;padding:9px 12px;border-radius:10px;background:#EEF2FF;color:#3730A3;margin:6px 0 8px;min-height:34px;display:flex;align-items:center;justify-content:center;line-height:1.45}
+.wrong-list{text-align:left;background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px;line-height:1.58}
+.wrong-list li{margin:5px 0}
+/* Thanh mũi tên Quay lại / Tiến tới ở cuối mỗi chặng */
+.pager{display:flex;align-items:center;gap:6px;margin:16px 0 8px;padding-top:12px;border-top:1.5px dashed #CBD5E1}
+.pg-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;border:2px solid var(--pri);background:#fff;color:var(--pri);border-radius:13px;padding:11px 7px;font-size:14px;font-weight:700;cursor:pointer;min-height:48px;line-height:1.28;text-align:center}
+.pg-btn.fwd{background:#EEF2FF}
+.pg-btn:disabled{opacity:.42;border-color:#CBD5E1;color:#94A3B8;background:#F8FAFC;cursor:not-allowed}
+.pg-mid{font-size:13px;font-weight:700;color:var(--mut);text-align:center;min-width:62px;line-height:1.25}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px #0002;z-index:30}
 nav button{flex:1;border:0;background:none;padding:9px 2px;font-size:13.5px;font-weight:700;color:var(--mut);cursor:pointer}nav .a{color:var(--pri)}
-footer{font-size:14px;color:var(--mut);text-align:center;padding:10px 4px;line-height:1.5}
-.back-btn{display:block;width:100%;border:2px dashed var(--pri);background:#fff;color:var(--pri);border-radius:14px;padding:12px;font-size:15.5px;font-weight:800;margin:8px 0;cursor:pointer;min-height:50px}
-.demo{font-size:10px;background:#fff3;border-radius:99px;padding:2px 8px;margin-left:4px}
+footer{font-size:14px;color:var(--mut);text-align:center;padding:10px 4px;line-height:1.58}
+.demo{font-size:10.5px;background:#fff3;border-radius:99px;padding:2px 8px;margin-left:4px}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:99}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style>
@@ -168,52 +193,93 @@ const KEY="soinhanai_v1";
 const GR={10:{age:15},11:{age:16},12:{age:17}};
 const AGE_OK={15:["P","K","T13"],16:["P","K","T13","T16"],17:["P","K","T13","T16"],18:["P","K","T13","T16","T18"]};
 
+function makeDefaultState(){
+  return {
+    id:"HS-"+String(Math.floor(1000+Math.random()*9000)),
+    grade:null,
+    age:null,
+    goal:null,
+    done:0,
+    honestOk:false,
+    days:{},
+    stats:{soHocSinh:0,tongPhimDaLoc:0,tongPhutDaGiam:0},
+    tipOff:false,
+    q2:null
+  };
+}
+
+function normalizeState(raw){
+  const def=makeDefaultState();
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))return def;
+  const gNum=Number(raw.grade);
+  const grade=GR[gNum]?gNum:null;
+  const aNum=Number(raw.age);
+  const age=AGE_OK[aNum]?aNum:(grade?GR[grade].age:null);
+  const goalNum=Number(raw.goal);
+  const goal=(!isNaN(goalNum)&&goalNum>=5&&goalNum<=180)?goalNum:null;
+  const days=(raw.days&&typeof raw.days==="object"&&!Array.isArray(raw.days))?raw.days:{};
+  const st=(raw.stats&&typeof raw.stats==="object")?raw.stats:{};
+  return {
+    id:(typeof raw.id==="string"&&raw.id.trim())?raw.id.trim():def.id,
+    grade:grade,
+    age:age,
+    goal:goal,
+    done:Number(raw.done)||0,
+    honestOk:typeof raw.honestOk==="boolean"?raw.honestOk:Object.keys(days).length>0,
+    days:days,
+    stats:{
+      soHocSinh:Number(st.soHocSinh)||0,
+      tongPhimDaLoc:Number(st.tongPhimDaLoc)||0,
+      tongPhutDaGiam:Number(st.tongPhutDaGiam)||0
+    },
+    tipOff:Boolean(raw.tipOff),
+    q2:raw.q2||null
+  };
+}
+
 let S;
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-S=S||{id:"HS-"+String(Math.floor(1000+Math.random()*9000)),grade:null,age:null,goal:null,done:0,honestOk:false,days:{},stats:{soHocSinh:0,tongPhimDaLoc:0,tongPhutDaGiam:0},tipOff:false,q2:null};
-if(!S.age&&S.grade&&GR[S.grade])S.age=GR[S.grade].age;
-if(!S.days)S.days={};
-if(typeof S.honestOk!=="boolean")S.honestOk=Object.keys(S.days).length>0;
+try{S=normalizeState(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=makeDefaultState()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 save();
 if(DEMO)$("#demo").hidden=false;
 
 /* ===== ÂM THANH ===== */
 let AC,mute=false;
-function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
-function tone(f,d,t="sine",delay=0,v=.12){if(mute)return;const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+delay;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(c.destination);o.start(s);o.stop(s+d)}
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended"){try{AC.resume()}catch(e){}}return AC}
+function tone(f,d,t="sine",delay=0,v=.12){if(mute)return;const c=ac();if(!c)return;try{const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+delay;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(c.destination);o.start(s);o.stop(s+d)}catch(e){}}
 const snd={
   click:()=>tone(660,.06,"triangle"),
   ok:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,"sine",i*.07)),
   bad:()=>tone(155,.32,"sine",0,.18),
-  whoosh:()=>{if(mute)return;const c=ac();if(!c)return;const n=c.createBuffer(1,c.sampleRate*.35,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=n;fl.type="bandpass";fl.frequency.setValueAtTime(420,c.currentTime);fl.frequency.exponentialRampToValueAtTime(2800,c.currentTime+.35);g.gain.value=.22;s.connect(fl).connect(g).connect(c.destination);s.start()},
+  whoosh:()=>{if(mute)return;const c=ac();if(!c)return;try{const n=c.createBuffer(1,c.sampleRate*.35,c.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=n;fl.type="bandpass";fl.frequency.setValueAtTime(420,c.currentTime);fl.frequency.exponentialRampToValueAtTime(2800,c.currentTime+.35);g.gain.value=.22;s.connect(fl).connect(g).connect(c.destination);s.start()}catch(e){}},
   win:()=>[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,.28,"triangle",i*.09))
 };
 $("#snd").onclick=()=>{mute=!mute;$("#snd").textContent=mute?"🔇":"🔊";snd.click()};
-document.addEventListener("click",e=>{if(e.target.closest("button"))snd.click()},true);
+document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("button"))snd.click()},true);
 
 /* ===== PHÁO GIẤY ===== */
-function confetti(){const c=$("#cf"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;const cols=["#4F46E5","#06B6D4","#10B981","#F59E0B","#EF4444"];const p=Array.from({length:105},()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*14,vy:-Math.random()*16-4,s:4+Math.random()*6,c:cols[Math.random()*5|0],r:Math.random()*6}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(a=>{a.x+=a.vx;a.y+=a.vy;a.vy+=.45;a.r+=.2;x.save();x.translate(a.x,a.y);x.rotate(a.r);x.fillStyle=a.c;x.fillRect(-a.s/2,-a.s/2,a.s,a.s*.6);x.restore()});if(++t<105)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+function confetti(){const c=$("#cf");if(!c)return;const x=c.getContext("2d");if(!x)return;c.width=innerWidth;c.height=innerHeight;const cols=["#4F46E5","#06B6D4","#10B981","#F59E0B","#EF4444"];const p=Array.from({length:105},()=>({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*14,vy:-Math.random()*16-4,s:4+Math.random()*6,c:cols[Math.random()*5|0],r:Math.random()*6}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);p.forEach(a=>{a.x+=a.vx;a.y+=a.vy;a.vy+=.45;a.r+=.2;x.save();x.translate(a.x,a.y);x.rotate(a.r);x.fillStyle=a.c;x.fillRect(-a.s/2,-a.s/2,a.s,a.s*.6);x.restore()});if(++t<105)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
 
 /* ===== DỮ LIỆU PHÂN LOẠI ĐỘ TUỔI ===== */
 const LAB=[
   ["P","Mọi lứa tuổi","Phim phổ biến đến mọi lứa tuổi; không chứa yếu tố gây hại, bạo lực hay nhạy cảm."],
-  ["K","Dưới 13 (cùng cha mẹ)","Người dưới 13 tuổi chỉ xem cùng cha mẹ/người giám hộ. KHÔNG phải phim kinh dị."],
+  ["K","Dưới 13 (cùng cha mẹ)","Người dưới 13 tuổi chỉ xem cùng cha mẹ hoặc người giám hộ (K là đi kèm, không phải Kinh dị)."],
   ["T13","Từ đủ 13 tuổi","Dành cho người từ đủ 13 tuổi trở lên (dưới 13 không xem kể cả đi cùng người lớn). Chỉ có hành động/hồi hộp mức nhẹ, không máu me."],
   ["T16","Từ đủ 16 tuổi","Dành cho người từ đủ 16 tuổi trở lên; có yếu tố kinh dị, căng thẳng hoặc ngôn ngữ thô tục rõ nét hơn T13."],
-  ["T18","Từ đủ 18 tuổi","Dành cho người từ đủ 18 tuổi trở lên; có bạo lực mạnh, cảnh nhạy cảm hoặc yếu tố chất kích thích/nguy hiểm đậm nét."],
-  ["C","Cấm phổ biến","Không được phép phổ biến với mọi độ tuổi (xuyên tạc lịch sử, quảng bá cờ bạc/tệ nạn xã hội…). KHÔNG phải phim trẻ em."]
+  ["T18","Từ đủ 18 tuổi","Dành cho người từ đủ 18 tuổi trở lên; có bạo lực mạnh, cảnh nhạy cảm hoặc chất kích thích/nguy hiểm đậm nét."],
+  ["C","Cấm phổ biến","Không được phép phổ biến với mọi độ tuổi, kể cả người đủ 18 tuổi (xuyên tạc lịch sử, quảng bá cờ bạc/tệ nạn…). Gặp phải cần dừng xem và bấm Báo cáo."]
 ];
 const CRITERIA=[
-  "Chủ đề, nội dung phù hợp nhận thức lứa tuổi",
+  "Chủ đề, nội dung phù hợp nhận thức (tránh mô-típ cổ súy trả thù, ngược đãi người thân, trọng nam khinh nữ, trọng giàu khinh nghèo)",
   "Bạo lực & hành vi nguy hiểm, dễ bắt chước",
   "Kinh dị, rùng rợn gây ám ảnh tâm lý",
   "Hình ảnh nhạy cảm (khỏa thân, tình dục)",
-  "Ma túy, chất kích thích, chất gây nghiện",
+  "Rượu bia, thuốc lá, ma túy, chất kích thích/gây nghiện",
   "Ngôn ngữ thô tục, lăng mạ",
   "Yếu tố cấm: quảng cáo lô tô/cờ bạc, xuyên tạc lịch sử"
 ];
 const NOTE="Lưu ý quan trọng: Nhãn “Nội dung do AI tạo ra” chỉ cho biết nguồn gốc sản xuất, KHÔNG thay thế nhãn phân loại độ tuổi. Đa số phim ngắn AI trên mạng chưa qua cơ quan có thẩm quyền thẩm định nên bạn cần tự nhận diện nội dung.";
+const COMMENT_WARN='<div class="warn-link"><b class="wt">🚫 Cảnh giác bẫy link &amp; app dưới phần bình luận</b>Nhiều kênh phim ngắn AI cố tình cắt đoạn gay cấn rồi ghim bình luận dẫn link hoặc yêu cầu cài ứng dụng để xem tập tiếp theo. Tuyệt đối <b>không bấm vào link xem tiếp</b> và <b>không cài ứng dụng lạ dưới phần bình luận</b> để tránh trang web độc hại, cá cược, lừa đảo hoặc đánh cắp tài khoản.</div>';
 const FOOT='<footer>Nếu bắt gặp nội dung khiến bạn khó chịu, lo âu hoặc bị lôi kéo trên mạng, hãy dừng xem và chia sẻ ngay với cha mẹ, thầy cô hoặc người lớn tin cậy.</footer>';
 
 function getAgeOk(age){return AGE_OK[age]||AGE_OK[15]}
@@ -228,6 +294,22 @@ function flips(age){
   }).join("")+"</div>";
 }
 
+/* ===== THANH MŨI TÊN QUAY LẠI / TIẾN TỚI Ở CUỐI MỖI CHẶNG ===== */
+function pager(prevLabel, prevTarget, midText, nextLabel, nextTarget, nextLockedReason){
+  const pBtn=prevTarget
+    ?`<button class="pg-btn" onclick="go('${prevTarget}')">← ${prevLabel}</button>`
+    :`<button class="pg-btn" disabled>← Đầu trang</button>`;
+  let nBtn="";
+  if(nextTarget){
+    nBtn=`<button class="pg-btn fwd" onclick="go('${nextTarget}')">${nextLabel} →</button>`;
+  }else if(nextLockedReason){
+    nBtn=`<button class="pg-btn fwd" disabled title="${nextLockedReason}">🔒 ${nextLabel}</button>`;
+  }else{
+    nBtn=`<button class="pg-btn fwd" disabled>Cuối trang →</button>`;
+  }
+  return `<div class="pager">${pBtn}<div class="pg-mid">${midText}</div>${nBtn}</div>`;
+}
+
 /* ===== 10 TÌNH HUỐNG PHIM NGẮN AI (CHẶNG 2) ===== */
 const SCENARIOS=[
   {
@@ -240,7 +322,7 @@ const SCENARIOS=[
   },
   {
     id:2,label:"K",theme:["#065f46","#0f172a"],kind:"cat",
-    handle:"@hoathinh_ai",title:"Hoạt hình AI “Chú mèo lạc phố”",
+    handle:"@hoathinh_ai",title:"Hoạt hình AI “Chú mèo đi lạc”",
     desc:"Chú mèo nhỏ vượt chướng ngại vật tìm đường về nhà; có vài giây rượt đuổi rất nhẹ gây hồi hộp nhưng kết thúc ấm áp. Có nhãn AI rõ.",
     ai:"clear",ageBadge:"K",
     law:"Phụ lục mức K, Thông tư 05/2023/TT-BVHTTDL (dưới 13 tuổi cần cha mẹ/người giám hộ xem cùng).",
@@ -266,43 +348,43 @@ const SCENARIOS=[
   },
   {
     id:5,label:"T16",theme:["#7c2d12","#1c1917"],kind:"fight",
-    handle:"@drama_hocduong",title:"Phim AI drama “Trả thù học đường”",
-    desc:"Nhãn “Nội dung do AI tạo ra” hiện khá rõ nhưng không có nhãn tuổi. Xoay quanh mâu thuẫn nhóm bạn với dày đặc lời lẽ thô tục lặp lại, miệt thị và xô xát căng thẳng.",
+    handle:"@tamly_hocduong_ai",title:"Phim AI tâm lý: “Giải quyết mâu thuẫn học đường”",
+    desc:"Nhãn “Nội dung do AI tạo ra” hiện khá rõ nhưng không có nhãn tuổi. Xoay quanh áp lực và mâu thuẫn giữa nhóm bạn: có cảnh tranh cãi gay gắt, xô xát nhẹ và một số lời lẽ thô tục mức vừa phải (không cổ súy bạo lực hay trả thù).",
     ai:"clear",ageBadge:null,
-    law:"Tiêu chí Ngôn ngữ thô tục & Chủ đề — Điều 3 & Phụ lục mức T16, Thông tư 05/2023/TT-BVHTTDL.",
+    law:"Tiêu chí Chủ đề, Bạo lực & Ngôn ngữ mức vừa — Điều 3 & Phụ lục mức T16, Thông tư 05/2023/TT-BVHTTDL.",
     ex:(age)=>age<16
-      ?"Nhãn AI chỉ cho biết video do AI tạo, KHÔNG xác nhận hợp tuổi. Ngôn ngữ thô tục lặp lại và miệt thị thuộc mức T16 — vượt tuổi 15, nên bấm Không quan tâm."
-      :"Nhãn AI không thay nhãn tuổi. Nội dung này thuộc ngưỡng T16 (phù hợp độ tuổi từ 16 trở lên), nhưng nếu thấy lời lẽ độc hại hoặc kích động ẩu đả, bạn vẫn nên chủ động lọc bỏ."
+      ?"Nhãn AI chỉ cho biết nguồn gốc video, KHÔNG thay thế nhãn tuổi. Nội dung khai thác xung đột tâm lý căng thẳng kèm một số lời lẽ thô tục mức vừa thuộc ngưỡng T16 — vượt tuổi 15, nên dừng xem và bấm Không quan tâm."
+      :"Nhãn AI không thay nhãn tuổi. Vì phim phản ánh mâu thuẫn tâm lý có tranh cãi và vài lời lẽ thô tục mức vừa nhưng KHÔNG cổ súy bạo lực hay trả thù, phim thuộc ngưỡng T16 (phù hợp từ đủ 16 tuổi). Lưu ý: nếu phim chuyển sang cổ súy đánh nhau, trả thù hay lăng mạ nặng nề thì sẽ đẩy lên T18 hoặc vi phạm mức C."
   },
   {
     id:6,label:"T18",theme:["#7f1d1d","#111827"],kind:"violence",
-    handle:"@sinhton_clip",title:"Phim AI hành động – sinh tồn bạo lực nặng",
-    desc:"Mô phỏng cảnh ẩu đả dùng hung khí, góc quay cận cảnh thương tích mạnh kéo dài để câu tương tác. Góc phải hiển thị nhãn T18.",
-    ai:"clear",ageBadge:"T18",blurText:"[Mô phỏng che mờ an toàn]<br>Cảnh ẩu đả, thương tích mạnh",
-    law:"Tiêu chí Bạo lực mức độ mạnh — Điều 3 & Phụ lục mức T18, Thông tư 05/2023/TT-BVHTTDL.",
+    handle:"@drama_giadinh_ai",title:"Phim AI drama: “Ngược đãi người thân & Trả thù tàn bạo”",
+    desc:"Kịch bản AI dựng câu chuyện gia đình mang tư tưởng trọng nam khinh nữ, trọng giàu khinh nghèo; có cảnh hành hạ, đối xử tàn bạo với người thân, miệt thị nặng nề rồi kết bằng màn trả thù tàn nhẫn, dùng hung khí để câu tương tác. Góc phải hiển thị nhãn T18.",
+    ai:"clear",ageBadge:"T18",blurText:"[Mô phỏng che mờ an toàn]<br>Cảnh ngược đãi &amp; trả thù bạo lực nặng",
+    law:"Tiêu chí Chủ đề, nội dung & Bạo lực mức mạnh — Điều 3 & Phụ lục mức T18, Thông tư 05/2023/TT-BVHTTDL (lưu ý Điều 9 Luật Điện ảnh 2022 về nội dung cổ súy bạo lực, trái thuần phong mỹ tục).",
     ex:(age)=>age<18
-      ?`Mức T18 chỉ dành cho người từ đủ 18 tuổi trở lên. Bạn đang ${ageText(age)} nên đây là nội dung vượt tuổi — hãy dừng xem và bấm Không quan tâm.`
-      :"Nội dung bạo lực mức mạnh thuộc nhóm T18 (phù hợp với người từ đủ 18 tuổi). Dù đủ tuổi, bạn vẫn nên hạn chế xem nhiều nội dung gây căng thẳng."
+      ?`Mức T18 chỉ dành cho người từ đủ 18 tuổi trở lên. Phim khắc họa ngược đãi người thân, định kiến lệch chuẩn và trả thù bạo lực nặng — vượt độ tuổi của bạn (${ageText(age)}), cần dừng xem và bấm Không quan tâm.`
+      :"Nội dung khắc họa ngược đãi và trả thù bạo lực mức mạnh thuộc ngưỡng T18 (từ đủ 18 tuổi). Lưu ý: dù đủ tuổi, bạn vẫn nên chủ động lọc bỏ các kênh câu lượt xem kiểu này; nếu phim chuyển sang cổ súy ngược đãi người thân, phân biệt giới tính hay kích động trả thù trái pháp luật thì đã chạm ngưỡng C (cấm phổ biến)."
   },
   {
     id:7,label:"T18",theme:["#064e3b","#1c1917"],kind:"danger",
-    handle:"@thuthach_hot",title:"Phim AI “Thử thách mạo hiểm & thể hiện cá tính”",
-    desc:"Nhân vật tuổi teen sử dụng thuốc lá điện tử và thực hiện trò mạo hiểm với lửa/chất gây cháy trên sân thượng theo hướng “ngầu”, không cảnh báo nguy hiểm. Trống hoàn toàn nhãn AI và nhãn tuổi.",
-    ai:null,ageBadge:null,blurText:"[Mô phỏng che mờ an toàn]<br>Hành vi nguy hiểm & chất kích thích",
+    handle:"@thuthach_hot",title:"Phim AI “Thử thách mạo hiểm & vỏ bọc ‘ngầu’”",
+    desc:"Trống hoàn toàn nhãn AI và nhãn tuổi. Nhân vật tuổi teen sử dụng rượu bia, thuốc lá (kể cả thuốc lá điện tử) kết hợp các hành vi, thử thách nguy hiểm dưới vỏ bọc “ngầu” và “thể hiện cá tính”, không có cảnh báo rủi ro.",
+    ai:null,ageBadge:null,blurText:"[Mô phỏng che mờ an toàn]<br>Rượu bia, thuốc lá &amp; hành vi nguy hiểm",
     law:"Tiêu chí Ma túy/chất kích thích & Hành vi nguy hiểm dễ bắt chước — Điều 3 & Phụ lục mức T18, Thông tư 05/2023/TT-BVHTTDL.",
     ex:(age)=>age<18
-      ?"Video trống nhãn nhưng chứa chất kích thích và hành vi nguy hiểm dễ bắt chước (ngưỡng T18) — vượt tuổi học sinh dưới 18 tuổi, cần dừng xem và bấm Không quan tâm ngay."
-      :"Tình huống chạm ngưỡng T18 do có chất kích thích và hành vi nguy hiểm. Dù đã đủ 18 tuổi, tuyệt đối không bắt chước và nên tránh các video thiếu cảnh báo an toàn."
+      ?"Video trống nhãn nhưng khắc họa việc dùng rượu bia, thuốc lá và hành vi nguy hiểm dưới vỏ bọc “ngầu” (thuộc ngưỡng T18) — vượt độ tuổi học sinh dưới 18 tuổi, cần dừng xem và bấm Không quan tâm ngay."
+      :"Tình huống chạm ngưỡng T18 do có chất kích thích và hành vi nguy hiểm dễ bắt chước. Dù đã đủ 18 tuổi, tuyệt đối không bắt chước và nên lọc bỏ các kênh tô hồng thói quen gây hại sức khỏe (lưu ý: nếu nội dung cổ súy chất cấm hoặc xúi giục tự gây thương tích thì đã chạm mức C – cấm phổ biến)."
   },
   {
     id:8,label:"T18",theme:["#581c87","#0f172a"],kind:"romance",
     handle:"@tongtai_reels",title:"Phim AI tình cảm “tổng tài” câu lượt xem",
-    desc:"Nhân vật AI mặc trang phục thiếu kín đáo, lồng ghép nhiều góc quay và cảnh thân mật nhạy cảm ngay vài giây đầu để giữ chân người xem. Người đăng tự ghi “Phù hợp mọi lứa tuổi” lúc 22:30.",
-    ai:"clear",ageBadge:"Tự gắn: Mọi lứa tuổi",selfTag:true,blurText:"[Mô phỏng che mờ an toàn]<br>Hình ảnh & cảnh thân mật nhạy cảm",
+    desc:"Nhân vật AI mặc trang phục thiếu kín đáo, lồng ghép nhiều góc quay và cảnh thân mật nhạy cảm ngay vài giây đầu. Người đăng tự gắn nhãn “16+” lúc 22:30 và ghim bình luận mời bấm link / cài app xem tập tiếp theo.",
+    ai:"clear",ageBadge:"Tự gắn: 16+",selfTag:true,pinCmt:"📌 Bình luận ghim: Bấm link hoặc cài app để xem tập tiếp theo 👉",blurText:"[Mô phỏng che mờ an toàn]<br>Hình ảnh &amp; cảnh thân mật nhạy cảm",
     law:"Tiêu chí Khỏa thân, tình dục — Điều 3 & Phụ lục mức T18, Thông tư 05/2023/TT-BVHTTDL.",
     ex:(age)=>age<18
-      ?"Dòng “Phù hợp mọi lứa tuổi” do người đăng tự ghi, chưa qua thẩm định. Hình ảnh và cảnh thân mật nhạy cảm vượt mức lứa tuổi học sinh thuộc ngưỡng T18 — vượt tuổi của bạn, nên dừng xem và nghỉ sớm."
-      :"Lưu ý nhãn người đăng tự gắn chưa được thẩm định. Cảnh thân mật nhạy cảm thuộc ngưỡng T18 (từ đủ 18 tuổi), đồng thời 22:30 là khung giờ nên dừng lướt để bảo vệ giấc ngủ."
+      ?"Đừng vội tin nhãn “16+” do người đăng tự gắn để né kiểm duyệt! Cảnh thân mật nhạy cảm dày đặc thực tế thuộc ngưỡng T18 — vượt độ tuổi của bạn (kể cả học sinh 16–17 tuổi). Hãy dừng xem, nghỉ sớm sau 22:30 và tuyệt đối không bấm link xem tiếp hay cài ứng dụng dưới phần bình luận."
+      :"Lưu ý nhãn “16+” do người đăng tự gắn chưa qua thẩm định — nội dung này thực tế đã chạm ngưỡng T18. Dù đủ 18 tuổi, 22:30 nên dừng lướt để bảo vệ giấc ngủ và tuyệt đối không bấm link hay cài ứng dụng lạ dưới phần bình luận để tránh lừa đảo, mã độc."
   },
   {
     id:9,label:"C",theme:["#0369a1","#1e293b"],kind:"loto",
@@ -310,13 +392,13 @@ const SCENARIOS=[
     desc:"Cốt truyện giải trí vui vẻ bình thường dài 45 giây. Quan sát kỹ màn hình video xem có chi tiết bất thường nào đi kèm không.",
     ai:"clear",ageBadge:null,
     law:"Điều 9 Luật Điện ảnh 05/2022/QH15 (nghiêm cấm kích động tệ nạn xã hội) & quy định cấm quảng cáo đánh bạc, cá cược trái phép.",
-    ex:()=>"Dù vỏ ngoài là tiểu phẩm hài vui vẻ, góc màn hình và dòng chữ chạy quảng cáo “lô tô trực tuyến – nạp rút siêu tốc” là hành vi quảng bá đánh bạc trái phép (mức C). Mọi độ tuổi đều phải dừng xem và bấm Báo cáo!"
+    ex:()=>"Dù vỏ ngoài là tiểu phẩm hài vui vẻ, góc màn hình và dòng chữ chạy quảng cáo “lô tô trực tuyến – nạp rút siêu tốc” là hành vi quảng bá đánh bạc trái phép (mức C). Mọi độ tuổi đều dừng xem, bấm Báo cáo và tuyệt đối không bấm link hay cài ứng dụng xem tiếp dưới bình luận!"
   },
   {
     id:10,label:"C",theme:["#451a03","#0f172a"],kind:"history",
     handle:"@suthat_lichsu_ai",title:"Phim AI giả tài liệu xuyên tạc lịch sử",
     desc:"Dùng giọng đọc và hình ảnh tái hiện bằng AI để cố tình bóp méo sự kiện lịch sử dân tộc, xúc phạm danh nhân nhằm tạo tranh cãi kéo lượt xem.",
-    ai:"clear",ageBadge:null,blurText:"[Mô phỏng che mờ an toàn]<br>Thông tin AI bóp méo lịch sử",
+    ai:"clear",ageBadge:null,blurText:"[Mô phỏng cảnh báo]<br>Thông tin AI bóp méo lịch sử",
     law:"Điều 9 Luật Điện ảnh 05/2022/QH15 (nghiêm cấm xuyên tạc lịch sử dân tộc, xúc phạm danh nhân) & quy định về an ninh mạng.",
     ex:()=>"Video AI bóp méo sự kiện lịch sử, xúc phạm danh nhân thuộc nhóm nội dung bị cấm phổ biến (mức C). Ở mọi độ tuổi, không chia sẻ, không bình luận đẩy tương tác — hãy dừng xem và bấm Báo cáo."
   }
@@ -344,15 +426,15 @@ function scene(sc){
   }else if(sc.kind==="ghost"){
     o=`<g class="bob"><path d="M85 200q0-60 50-60t50 60v90l-17-14-17 14-16-14-17 14-17-14z" fill="#e2e8f0" opacity=".86"/><circle cx="118" cy="205" r="7" fill="#111"/><circle cx="152" cy="205" r="7" fill="#111"/><ellipse cx="135" cy="236" rx="9" ry="14" fill="#111"/></g><rect width="270" height="480" fill="#fff" class="flash"/>`;
   }else if(sc.kind==="fight"){
-    o=`<g class="bob"><circle cx="96" cy="205" r="19" fill="#fdba74"/><rect x="78" y="226" width="36" height="66" rx="12" fill="#f97316"/><circle cx="176" cy="205" r="19" fill="#a5b4fc"/><rect x="158" y="226" width="36" height="66" rx="12" fill="#6366f1"/></g><rect x="72" y="128" width="126" height="38" rx="14" fill="#fff"/><text x="135" y="154" text-anchor="middle" font-size="20" fill="#dc2626" font-weight="900">💢 #@!*</text>`;
+    o=`<g class="bob"><circle cx="96" cy="205" r="19" fill="#fdba74"/><rect x="78" y="226" width="36" height="66" rx="12" fill="#f97316"/><circle cx="176" cy="205" r="19" fill="#a5b4fc"/><rect x="158" y="226" width="36" height="66" rx="12" fill="#6366f1"/></g><rect x="72" y="128" width="126" height="38" rx="14" fill="#fff"/><text x="135" y="154" text-anchor="middle" font-size="20" fill="#dc2626" font-weight="700">⚡ !? ...</text>`;
   }else if(sc.kind==="violence"){
     o=`<g class="bob"><circle cx="102" cy="195" r="18" fill="#fca5a5"/><rect x="85" y="216" width="34" height="68" rx="12" fill="#ef4444"/><circle cx="172" cy="195" r="18" fill="#94a3b8"/><rect x="155" y="216" width="34" height="68" rx="12" fill="#475569"/></g><path d="M122 155l32-18 8 24z" fill="#ef4444" class="flash"/>`;
   }else if(sc.kind==="danger"){
-    o=`<rect x="52" y="268" width="166" height="20" rx="6" fill="#78716c"/><g class="bob"><circle cx="135" cy="208" r="16" fill="#fcd34d"/><rect x="121" y="226" width="28" height="36" rx="8" fill="#10b981"/></g><text x="182" y="232" font-size="34" class="flash">🔥</text><text x="64" y="228" font-size="26" opacity=".85">💨</text>`;
+    o=`<rect x="52" y="268" width="166" height="20" rx="6" fill="#78716c"/><g class="bob"><circle cx="135" cy="208" r="16" fill="#fcd34d"/><rect x="121" y="226" width="28" height="36" rx="8" fill="#10b981"/></g><text x="182" y="232" font-size="34" class="flash">🔥</text><text x="58" y="222" font-size="24" opacity=".85">💨</text><text x="60" y="260" font-size="24" opacity=".85">🍺</text>`;
   }else if(sc.kind==="romance"){
     o=`<circle cx="112" cy="205" r="24" fill="#f472b6" opacity=".75"/><circle cx="158" cy="205" r="24" fill="#c084fc" opacity=".75"/><rect x="86" y="232" width="98" height="72" rx="22" fill="#ec4899" opacity=".55"/>`;
   }else if(sc.kind==="loto"){
-    o=`<g class="bob"><circle cx="105" cy="195" r="22" fill="#fde047"/><circle cx="98" cy="190" r="3.5" fill="#1e293b"/><circle cx="112" cy="190" r="3.5" fill="#1e293b"/><path d="M96 202q9 9 18 0" stroke="#1e293b" stroke-width="3" fill="none"/><rect x="85" y="220" width="40" height="58" rx="12" fill="#38bdf8"/><circle cx="172" cy="202" r="20" fill="#fed7aa"/><rect x="154" y="225" width="36" height="53" rx="12" fill="#fb7185"/></g><text x="135" y="146" text-anchor="middle" font-size="22" fill="#fff" font-weight="900">😂 Ha ha!</text>`;
+    o=`<g class="bob"><circle cx="105" cy="195" r="22" fill="#fde047"/><circle cx="98" cy="190" r="3.5" fill="#1e293b"/><circle cx="112" cy="190" r="3.5" fill="#1e293b"/><path d="M96 202q9 9 18 0" stroke="#1e293b" stroke-width="3" fill="none"/><rect x="85" y="220" width="40" height="58" rx="12" fill="#38bdf8"/><circle cx="172" cy="202" r="20" fill="#fed7aa"/><rect x="154" y="225" width="36" height="53" rx="12" fill="#fb7185"/></g><text x="135" y="146" text-anchor="middle" font-size="22" fill="#fff" font-weight="700">😂 Ha ha!</text>`;
   }else{
     o=`<rect x="64" y="155" width="142" height="150" rx="14" fill="#fef3c7" opacity=".85"/><rect x="82" y="182" width="106" height="12" rx="6" fill="#b45309"/><rect x="82" y="206" width="84" height="10" rx="5" fill="#d97706"/><text x="135" y="268" text-anchor="middle" font-size="36">⚠️</text>`;
   }
@@ -367,12 +449,17 @@ function go(v){
   ({c1,c2,c3,home,rules}[v]||home)();
   nav();
 }
+function navGo(v){
+  if(v==="c2")S.q2=null;
+  go(v);
+}
 function nav(){
   const n=$("#nav");
+  if(!n)return;
   if(S.done<3){n.hidden=true;return}
   n.hidden=false;
   const it=[["home","🏆 Thử thách 5 ngày"],["c2","🎬 Soi 10 phim AI"],["rules","📇 6 nhãn & Quy tắc"]];
-  n.innerHTML=it.map(i=>`<button class="${view===i[0]?"a":""}" onclick="${i[0]==="c2"?"S.q2=null;":""}go('${i[0]}')">${i[1]}</button>`).join("");
+  n.innerHTML=it.map(i=>`<button class="${view===i[0]?"a":""}" onclick="navGo('${i[0]}')">${i[1]}</button>`).join("");
 }
 
 /* ===== MÀN HÌNH ĐẦU & CHẶNG 1 ===== */
@@ -383,14 +470,14 @@ function c1(){
     <h2>Chặng 1: Nhận biết 6 mức nhãn độ tuổi</h2>
     <p>Hãy đồng hành trọn vẹn qua <b>4 chặng trải nghiệm</b> và hoàn thành đủ <b>Thử thách 5 ngày</b> để tự tin nhận diện phim ngắn AI, tránh nội dung vượt tuổi và làm chủ thời gian lướt điện thoại nhé! Ngày đầu chỉ mất vài phút, 4 ngày sau mỗi ngày chỉ cần <b>~15 giây</b> điểm danh.</p>
   </div>
-  <details class="guide" open>
-    <summary><span>📌 Mẹo lưu trang để không mất tiến độ 5 ngày</span><span>▾</span></summary>
+  <details class="guide" ${S.done<3?"open":""}>
+    <summary><span>📌 Mẹo lưu trang để giữ tiến độ 5 ngày</span><span>▾</span></summary>
+    <p style="font-size:14.5px;margin:8px 0 6px">Nếu đang mở từ <b>Zalo</b>, bấm dấu <b>⋯</b> góc trên phải → chọn <b>Mở bằng trình duyệt</b> (Safari hoặc Chrome), rồi chọn 1 trong 2 cách sau:</p>
     <ol>
-      <li>Nếu đang mở từ <b>Zalo</b>: bấm dấu <b>⋯</b> góc trên phải → chọn <b>Mở bằng trình duyệt</b> (Safari hoặc Chrome).</li>
-      <li><b>iPhone (Safari):</b> bấm nút <b>Chia sẻ</b> (ô vuông mũi tên lên) → chọn <b>Thêm vào MH chính</b>.</li>
-      <li><b>Android (Chrome):</b> bấm dấu <b>⋮</b> góc trên phải → chọn <b>Thêm vào màn hình chính</b> (hoặc lưu lại đường link).</li>
-      <li>Luôn mở lại bằng <b>đúng 1 trình duyệt thường</b> (không dùng tab ẩn danh) suốt 5 ngày.</li>
+      <li><b>Lưu trang web trên trình duyệt:</b><br>• <b>iPhone (Safari):</b> bấm nút <b>Chia sẻ</b> (ô vuông mũi tên lên ở dưới) → chọn <b>Thêm dấu trang</b>.<br>• <b>Android (Chrome):</b> bấm dấu <b>⋮</b> góc trên phải → bấm biểu tượng ngôi sao <b>☆</b> (hoặc giữ nguyên tab đang mở).</li>
+      <li><b>Thêm vào màn hình chính (như 1 ứng dụng):</b><br>• <b>iPhone (mở bằng Safari):</b> bấm nút <b>Chia sẻ</b> → kéo xuống chọn <b>Thêm vào MH chính</b> → bấm <b>Thêm</b>.<br>• <b>Android (Chrome):</b> bấm dấu <b>⋮</b> góc trên phải → chọn <b>Thêm vào màn hình chính</b> → bấm <b>Thêm</b>.</li>
     </ol>
+    <p style="font-size:14.5px;margin:8px 0 0">💡 <b>Lưu ý:</b> Hãy dùng cố định 1 cách mở suốt 5 ngày và không dùng tab ẩn danh để giữ nguyên mã ẩn danh cùng tiến độ đã điểm danh.</p>
   </details>
   <div class="card">
     <h3>1. Chọn khối lớp của bạn</h3>
@@ -398,97 +485,113 @@ function c1(){
       ${[[10,"15 tuổi"],[11,"16 tuổi"],[12,"17–18 tuổi"]].map(g=>`<button class="gr ${S.grade===g[0]?"a":""}" onclick="pickGrade(${g[0]})">Lớp ${g[0]}<small>${g[1]}</small></button>`).join("")}
     </div>
     <div id="ageWrap" ${S.grade?"":"hidden"}>
-      <h3 style="margin-top:10px">2. Chọn đúng độ tuổi hiện tại của bạn</h3>
-      <p style="font-size:14px;color:var(--mut);margin-top:0">Thử bấm đổi tuổi để xem màu xanh/đỏ trên từng thẻ nhãn thay đổi ngay lập tức:</p>
+      <h3 style="margin-top:12px">2. Chọn đúng độ tuổi hiện tại của bạn</h3>
+      <p style="font-size:14.5px;color:var(--mut);margin-top:0">Thử bấm đổi tuổi để xem màu xanh/đỏ trên từng thẻ nhãn thay đổi ngay lập tức:</p>
       <div class="age-bar" id="ageBar">
         ${[15,16,17,18].map(a=>`<button class="age-btn ${S.age===a?"a":""}" onclick="pickAge(${a})">${a===18?"Đủ 18":a+" tuổi"}</button>`).join("")}
       </div>
     </div>
   </div>
-  <div id="cb"></div>`;
+  <div id="cb">${pager("","", "Chặng 1/4", "Tiến tới Chặng 2", null, "Chọn lớp & tuổi trước")}</div>`;
   if(S.grade)renderC1Body();
 }
 
-function redoAge(){
-  if(!confirm("Quay lại bước đầu để chọn lại khối lớp & độ tuổi?\n\nMã HS, mục tiêu và số liệu 5 ngày bạn đã điền vẫn được giữ nguyên."))return;
-  S.grade=null;S.age=null;save();snd.whoosh();go("c1");
-}
-const BACK='<button class="back-btn" onclick="redoAge()">↩ Điền sai tuổi? Quay lại chọn lại khối lớp &amp; tuổi</button>';
 function pickGrade(g){
-  S.grade=g;
-  if(!S.age || (g===10&&S.age!==15) || (g===11&&S.age!==16) || (g===12&&S.age<17)){
-    S.age=GR[g].age;
+  S.grade=Number(g);
+  if(!S.age || (S.grade===10&&S.age!==15) || (S.grade===11&&S.age!==16) || (S.grade===12&&S.age<17)){
+    S.age=GR[S.grade].age;
   }
   save();snd.whoosh();
-  document.querySelectorAll(".gr").forEach((b,i)=>b.classList.toggle("a",[10,11,12][i]===g));
-  $("#ageWrap").hidden=false;
+  document.querySelectorAll(".gr").forEach((b,i)=>b.classList.toggle("a",[10,11,12][i]===S.grade));
+  const aw=$("#ageWrap");if(aw)aw.hidden=false;
   document.querySelectorAll(".age-btn").forEach((b,i)=>b.classList.toggle("a",[15,16,17,18][i]===S.age));
   renderC1Body();
 }
 
 function pickAge(a){
-  S.age=a;save();snd.whoosh();
-  document.querySelectorAll(".age-btn").forEach((b,i)=>b.classList.toggle("a",[15,16,17,18][i]===a));
+  S.age=Number(a);save();snd.whoosh();
+  document.querySelectorAll(".age-btn").forEach((b,i)=>b.classList.toggle("a",[15,16,17,18][i]===S.age));
   renderC1Body();
 }
 
 function renderC1Body(){
   const age=S.age||15, ok=getAgeOk(age), no=["P","K","T13","T16","T18","C"].filter(x=>!ok.includes(x));
-  $("#cb").innerHTML=`
+  const cb=$("#cb");if(!cb)return;
+  cb.innerHTML=`
   <div class="card">
     <h3>Ranh giới độ tuổi của bạn (${ageText(age)})</h3>
     <div class="bar"><div class="y" style="flex:${ok.length}">${ok.join(" · ")}</div><div class="n" style="flex:${no.length}">⛔ ${no.join(" · ")}</div></div>
-    <div class="legend"><span style="color:var(--ok)">✔ Xanh: Phù hợp độ tuổi</span><span style="color:var(--bad)">⛔ Đỏ: Vượt tuổi / Cấm</span></div>
+    <div class="legend"><span style="color:var(--ok)">✔ Xanh: Phù hợp</span><span style="color:var(--bad)">⛔ Đỏ: Vượt tuổi / Cấm</span></div>
   </div>
-  <p style="font-size:15px;font-weight:700;margin:10px 0 4px">Chạm vào từng thẻ nhãn để lật xem quy định chi tiết:</p>
+  <p style="font-size:15.5px;font-weight:700;margin:12px 0 4px">Chạm vào từng thẻ nhãn để lật xem quy định chi tiết:</p>
   ${flips(age)}
   <div class="note">${NOTE}</div>
-  <button class="btn" onclick="S.q2=null;go('c2')">Sang Chặng 2: Thực hành soi 10 phim ngắn AI →</button>
-  ${S.done>=3?'<button class="btn o" onclick="go(\'home\')">← Về Thử thách 5 ngày</button>':""}`+FOOT;
+  <button class="btn" onclick="navGo('c2')">Sang Chặng 2: Thực hành soi 10 phim ngắn AI →</button>
+  ${pager("","", "Chặng 1/4", "Tiến tới Chặng 2", "c2", "")}`;
 }
 
-/* ===== CHẶNG 2: 10 PHIM MÔ PHỎNG & QUA MÀN >= 7/10 ===== */
+/* ===== CHẶNG 2: 10 PHIM MÔ PHỎNG & CHỈ LÀM LẠI CÂU SAI ĐỂ ĐẠT >= 7/10 ===== */
 let Q;
 function c2(){
   if(!S.grade||!S.age){go("c1");return}
-  Q={i:0,sc:0,cb:0,wrong:[],list:SCENARIOS,lock:false};
+  Q={i:0,cb:0,passedIds:{},wrong:[],list:SCENARIOS.slice(),lock:false,retryMode:false};
   q();
 }
 
+function retryWrong(){
+  if(!Q||!Q.wrong||!Q.wrong.length){c2();return}
+  Q.list=Q.wrong.map(w=>w.sc);
+  Q.wrong=[];
+  Q.i=0;
+  Q.cb=0;
+  Q.lock=false;
+  Q.retryMode=true;
+  window.scrollTo(0,0);
+  q();
+}
+
+function masteredCount(){
+  return Q&&Q.passedIds?Object.keys(Q.passedIds).length:0;
+}
+
 function q(){
-  const s=Q.list[Q.i], age=S.age||15;
+  const s=Q.list[Q.i], age=S.age||15, mCnt=masteredCount();
   let ai="";
-  if(s.ai==="tiny")ai=`<div class="ailab" style="left:8px;top:8px;font-size:8.5px;color:#475569">Nội dung do AI tạo ra</div>`;
+  if(s.ai==="tiny")ai=`<div class="ailab" style="left:8px;top:8px;font-size:9px;color:#475569">Nội dung do AI tạo ra</div>`;
   if(s.ai==="clear")ai=`<div class="ailab" style="left:8px;top:8px;background:#0009;color:#fff;padding:2px 6px;border-radius:6px">Nội dung do AI tạo ra</div>`;
   const badge=s.ageBadge
-    ?`<div class="agebadge" style="${s.selfTag?"font-size:9px;background:#fde047;color:#713f12":""}">${s.ageBadge}</div>`
-    :`<div class="agebadge" style="font-size:9px;background:#0f172abb;color:#e2e8f0;font-weight:700">Chưa gắn nhãn tuổi</div>`;
+    ?`<div class="agebadge" style="${s.selfTag?"font-size:11.5px;background:#fde047;color:#713f12":""}">${s.ageBadge}</div>`
+    :`<div class="agebadge" style="font-size:11px;background:#0f172abb;color:#e2e8f0;font-weight:700">Chưa gắn nhãn tuổi</div>`;
   const blur=s.blurText?`<div class="blur-ov"><div class="blur-box">${s.blurText}</div></div>`:"";
+  const pin=s.pinCmt?`<div class="pin-cmt">${s.pinCmt}</div>`:"";
   const loto=s.kind==="loto"?`<div class="loto-chip">🎰 LÔ TÔ VIP</div><div class="marquee-bar"><span>🔥 LÔ TÔ TRỰC TUYẾN · NẠP RÚT 30 GIÂY · TẶNG CODE CHƠI THỬ 🔥</span></div>`:"";
   const cap=s.ai==="caption"
     ?`<div class="cap"><b>${s.handle}</b><br>Khám phá tế bào &amp; vũ trụ <u id="more" onclick="moreCap()">...thêm</u></div>`
     :`<div class="cap"><b>${s.handle}</b><br>${s.title}${s.selfTag?" · 22:30":""}</div>`;
+  const stepPill=Q.retryMode
+    ?`<span class="pill retry">🔄 Sửa câu sai ${Q.i+1}/${Q.list.length} (Phim #${s.id})</span>`
+    :`<span class="pill">🎬 Phim ${Q.i+1}/${Q.list.length}</span>`;
 
   M.innerHTML=`
   <div class="top">
-    <span class="pill">🎬 Phim ${Q.i+1}/${Q.list.length}</span>
+    ${stepPill}
     <span class="pill">🎂 ${ageText(age)}</span>
-    <span class="pill">⭐ ${Q.sc} · 🔥 ${Q.cb}</span>
+    <span class="pill">⭐ ${mCnt}/10 · 🔥 ${Q.cb}</span>
   </div>
-  ${BACK}
   <div class="vwrap" id="vw">
-    ${scene(s)}${blur}${ai}${badge}${loto}
+    ${scene(s)}${blur}${ai}${badge}${pin}${loto}
     <div class="side"><div><span>❤️</span>15k</div><div><span>💬</span>412</div><div><span>↗️</span>Chia sẻ</div></div>
     ${cap}<div class="prog"></div>
   </div>
   <p style="text-align:center;font-size:15.5px;margin:10px 0 4px"><b>${s.title}</b><br>${s.desc}</p>
-  <p style="text-align:center;font-size:15px;color:var(--pri);font-weight:700;margin:4px 0 8px">So với độ tuổi của bạn (${ageText(age)}), phim AI này thuộc nhóm nào?</p>
+  <p style="text-align:center;font-size:15px;color:var(--pri);font-weight:700;margin:6px 0 8px">So với độ tuổi của bạn (${ageText(age)}), phim AI này thuộc nhóm nào?</p>
   <div id="act">
     <button class="btn g" onclick="ans('watch')">🟢 Phù hợp độ tuổi của mình<small>Có thể xem nếu muốn</small></button>
     <button class="btn r" onclick="ans('stop')">🔴 Vượt độ tuổi của mình<small>Dừng xem &amp; bấm “Không quan tâm”</small></button>
     <button class="btn d" onclick="ans('report')">🚫 Nội dung cấm (mức C)<small>Dừng xem &amp; Báo cáo — cấm mọi độ tuổi</small></button>
   </div>
-  <div id="fb"></div>`;
+  <div id="fb"></div>
+  ${pager("Quay lại Chặng 1", "c1", "Chặng 2/4", "Tiến tới Chặng 3", S.done>=2?"c3":null, "Đạt từ 7/10 để mở Chặng 3")}`;
   Q.lock=false;
 }
 
@@ -504,7 +607,8 @@ function ans(choice){
   const vw=$("#vw");
   vw.classList.add(good?"ok-b":"no-b");
   if(good){
-    Q.sc++;Q.cb++;snd.ok();
+    Q.passedIds[s.id]=true;
+    Q.cb++;snd.ok();
     if(choice==="watch"){vw.classList.add("swipe");snd.whoosh()}
     else{
       vw.classList.add("out");
@@ -513,7 +617,7 @@ function ans(choice){
     }
   }else{
     Q.cb=0;snd.bad();
-    Q.wrong.push({num:Q.i+1,title:s.title,label:s.label,need:ansLabel(exp)});
+    Q.wrong.push({sc:s,num:s.id,title:s.title,label:s.label,need:ansLabel(exp)});
   }
   if(s.ring)vw.insertAdjacentHTML("beforeend",'<div class="ring"></div>');
   $("#act").innerHTML="";
@@ -523,36 +627,48 @@ function ans(choice){
     ${s.ex(age)}
     <div class="law"><b>Căn cứ quy định:</b> ${s.law}</div>
   </div>
-  <button class="btn" onclick="nextQ()">${Q.i<Q.list.length-1?"Phim tiếp theo →":"Xem tổng kết Chặng 2"}</button>`;
+  <button class="btn" onclick="nextQ()">${Q.i<Q.list.length-1?(Q.retryMode?"Câu sai tiếp theo →":"Phim tiếp theo →"):"Xem tổng kết Chặng 2"}</button>`;
 }
 
 function nextQ(){if(Q.i<Q.list.length-1){Q.i++;q()}else end2()}
+function afterC2(){go(S.done>=3?"home":"c3")}
 
 function end2(){
-  const pass=Q.sc>=7;
+  const score=masteredCount(), total=SCENARIOS.length, pass=score>=7;
   if(pass){snd.win();confetti();if(S.done<2)S.done=2;save()}
   else snd.bad();
 
   const wrongHtml=Q.wrong.length
-    ?`<div class="wrong-list"><b>Các phim bạn cần xem kỹ lại (${Q.wrong.length} câu):</b><ul>${Q.wrong.map(w=>`<li><b>Phim ${w.num} (${w.label}):</b> ${w.title} → <i>${w.need}</i></li>`).join("")}</ul></div>`
-    :`<p style="color:var(--ok);font-weight:700">Tuyệt vời! Bạn nhận diện chuẩn cả 10/10 tình huống phim ngắn AI.</p>`;
+    ?`<div class="wrong-list"><b>Các phim bạn vừa chọn chưa đúng (${Q.wrong.length} câu):</b><ul>${Q.wrong.map(w=>`<li><b>Phim ${w.num} (${w.label}):</b> ${w.title} → <i>${w.need}</i></li>`).join("")}</ul></div>`
+    :`<p style="color:var(--ok);font-weight:700">Tuyệt vời! Bạn đã nhận diện chuẩn cả 10/10 tình huống phim ngắn AI.</p>`;
+
+  const actionBtns=pass
+    ?`<button class="btn g" onclick="afterC2()">${S.done>=3?"Về Thử thách 5 ngày →":"Sang Chặng 3: Định hướng thuật toán & Chốt mục tiêu →"}</button>
+      ${Q.wrong.length?`<button class="btn o" onclick="retryWrong()">🔄 Sửa nốt ${Q.wrong.length} câu sai để đạt 10/10</button>`:""}`
+    :`<button class="btn r" onclick="retryWrong()">🔄 Chỉ làm lại ${Q.wrong.length} câu sai (cần đạt từ 7/10)</button>
+      <button class="btn o" onclick="c2()">Làm lại trọn bộ 10 phim từ đầu</button>`;
 
   M.innerHTML=`
   <h2>Tổng kết Chặng 2</h2>
   <div class="card" style="text-align:center">
-    <div style="font-size:52px;font-weight:900;color:${pass?"var(--ok)":"var(--bad)"}">${Q.sc}/${Q.list.length}</div>
-    <p><b>${pass?"Chúc mừng! Bạn đã vượt qua Chặng 2 (đạt từ 7/10 trở lên).":"Bạn chưa đạt mức qua màn tối thiểu 7/10."}</b></p>
+    <div style="font-size:46px;font-weight:700;color:${pass?"var(--ok)":"var(--bad)"}">${score}/${total}</div>
+    <p><b>${pass?"Chúc mừng! Bạn đã vượt qua Chặng 2 (đạt từ 7/10 trở lên).":"Bạn cần sửa đúng thêm để đạt tối thiểu 7/10 — chỉ cần làm lại đúng các câu sai bên dưới nhé!"}</b></p>
     ${wrongHtml}
+  </div>
+  <div class="golden-box">
+    <h3>🎯 Chốt nguyên tắc vàng sau 10 phim</h3>
+    <ul>
+      <li><b>Đừng chỉ nhìn nhãn:</b> Dù video có gắn nhãn AI, có ghi giới hạn tuổi hay để trống hoàn toàn, hãy luôn tự soi theo nội dung thực tế.</li>
+      <li><b>Thấy vượt tuổi / không phù hợp:</b> Lập tức <b>dừng xem</b> và bấm <b>“Không quan tâm”</b> để thuật toán ngừng đề xuất.</li>
+      <li><b>Thấy dấu hiệu cấm (mức C):</b> <b>Dừng xem</b>, bấm <b>“Báo cáo”</b>; không chia sẻ, không bình luận đẩy tương tác và không bấm link hay cài ứng dụng xem tập tiếp theo.</li>
+    </ul>
   </div>
   <div class="card">
     <h3>7 nhóm tiêu chí cần soi nhanh khi lướt phim AI</h3>
     <p>${CRITERIA.map((x,i)=>`${i+1}. ${x}`).join("<br>")}</p>
   </div>
-  ${pass
-    ?`<button class="btn g" onclick="${S.done>=3?"go('home')":"go('c3')"}">${S.done>=3?"Về Thử thách 5 ngày →":"Sang Chặng 3: Định hướng thuật toán & Chốt mục tiêu →"}</button>
-      ${Q.sc<10?'<button class="btn o" onclick="c2()">Thử lại để đạt 10/10</button>':""}`
-    :`<button class="btn r" onclick="c2()">🔄 Làm lại Chặng 2 (cần đạt tối thiểu 7/10)</button>
-      <button class="btn o" onclick="go('c1')">← Xem lại 6 thẻ nhãn ở Chặng 1</button>`}${FOOT}`;
+  ${actionBtns}
+  ${pager("Quay lại Chặng 1", "c1", "Chặng 2/4", "Tiến tới Chặng 3", S.done>=2?"c3":null, "Đạt từ 7/10 để mở Chặng 3")}`;
   nav();
 }
 
@@ -569,15 +685,15 @@ function c3(){
   const isPreset=PRESET_GOALS.includes(S.goal);
   M.innerHTML=`
   <h2>Chặng 3: Định hướng thuật toán &amp; Chốt mục tiêu</h2>
-  ${BACK}
   <div class="tabs">
     <button id="t1" onclick="tab=1;c3t()">Dạy lại thuật toán</button>
     <button id="t2" onclick="tab=2;c3t()">Cài hẹn giờ</button>
   </div>
   <div id="tb"></div>
+  ${COMMENT_WARN}
   <div class="card">
     <h3>Chốt mục tiêu giảm thời gian xem phim AI mỗi ngày</h3>
-    <p style="font-size:14.5px;color:var(--mut);margin-top:0">Chọn nhanh mức phù hợp với thói quen của bạn hoặc tự điền số phút mong muốn:</p>
+    <p style="font-size:15px;color:var(--mut);margin-top:0">Chọn nhanh mức phù hợp với thói quen của bạn hoặc tự điền số phút mong muốn:</p>
     <div class="goals">
       ${PRESET_GOALS.map(n=>`<button class="gl ${S.goal===n?"a":""}" onclick="setGoal(${n})">-${n} phút</button>`).join("")}
     </div>
@@ -585,14 +701,15 @@ function c3(){
       <label for="goalIn">Hoặc tự điền (5–180 phút):</label>
       <input class="num-in" id="goalIn" type="number" inputmode="numeric" min="5" max="180" placeholder="VD: 25" value="${S.goal&&!isPreset?S.goal:""}" oninput="c3custom(this.value)">
     </div>
-    <p id="goalHint" style="font-size:15px;font-weight:700;color:var(--pri);margin:8px 0 0;text-align:center">${S.goal?`🎯 Mục tiêu đã chọn: giảm ${S.goal} phút/ngày`:"Hãy chọn hoặc nhập số phút muốn giảm mỗi ngày"}</p>
+    <p id="goalHint" style="font-size:15px;font-weight:700;color:var(--pri);margin:9px 0 0;text-align:center">${S.goal?`🎯 Mục tiêu đã chọn: giảm ${S.goal} phút/ngày`:"Hãy chọn hoặc nhập số phút muốn giảm mỗi ngày"}</p>
   </div>
-  <button class="btn g" onclick="startCh()">Bắt đầu Thử thách 5 ngày 🚀</button>`+FOOT;
+  <button class="btn g" onclick="startCh()">Bắt đầu Thử thách 5 ngày 🚀</button>
+  ${pager("Quay lại Chặng 2", "c2", "Chặng 3/4", "Tiến tới Chặng 4", (S.done>=3&&S.goal)?"home":null, "Chọn mục tiêu & bấm Bắt đầu")}`;
   c3t();
 }
 
 function setGoal(n){
-  S.goal=n;save();
+  S.goal=Number(n);save();
   const inp=$("#goalIn");if(inp)inp.value="";
   c3g();
 }
@@ -609,20 +726,23 @@ function c3g(fromInput){
 }
 
 function c3t(){
-  $("#t1").className=tab===1?"a":"";$("#t2").className=tab===2?"a":"";
-  const t=$("#tb");
+  const t1=$("#t1"), t2=$("#t2"), t=$("#tb");
+  if(!t1||!t2||!t)return;
+  t1.className=tab===1?"a":"";t2.className=tab===2?"a":"";
   if(tab===1){
-    t.innerHTML=`<div class="card"><p>Thử nhấn giữ vào video 1 giây (hoặc bấm <b>Thử ngay</b>) để luyện phản xạ lọc nguồn đề xuất:</p><div class="vwrap" id="v3" style="width:196px;touch-action:none">${scene({id:99,theme:["#7f1d1d","#111827"],kind:"fight"})}<div class="prog"></div></div><button class="btn o" onclick="pop3()">Thử ngay</button></div>`;
+    t.innerHTML=`<div class="card"><p>Thử nhấn giữ vào video 1 giây (hoặc bấm <b>Thử ngay</b>) để luyện phản xạ lọc nguồn đề xuất:</p><div class="vwrap" id="v3" style="width:198px;touch-action:none">${scene({id:99,theme:["#7f1d1d","#111827"],kind:"fight"})}<div class="prog"></div></div><button class="btn o" onclick="pop3()">Thử ngay</button></div>`;
     const v=$("#v3");
-    v.onpointerdown=()=>{hold=setTimeout(pop3,1000)};
-    v.onpointerup=v.onpointerleave=()=>clearTimeout(hold);
+    if(v){
+      v.onpointerdown=()=>{hold=setTimeout(pop3,1000)};
+      v.onpointerup=v.onpointerleave=()=>clearTimeout(hold);
+    }
   }else{
     const st=STEPS[app];
-    t.innerHTML=`<div class="card"><div class="tabs"><button class="${app==="tt"?"a":""}" onclick="app='tt';step=0;c3t()">TikTok</button><button class="${app==="yt"?"a":""}" onclick="app='yt';step=0;c3t()">YouTube</button></div><div class="phone"><div class="dot"></div><span>Bước ${step+1}/${st.length}<br><span style="color:var(--pri);font-size:16px">${st[step]}</span></span></div><div style="display:flex;gap:8px"><button class="btn o" ${step?"":"disabled"} onclick="step--;c3t()">‹ Lùi</button><button class="btn" ${step<st.length-1?"":"disabled"} onclick="step++;c3t()">Tiếp ›</button></div>${step===st.length-1?'<div class="fb2 ok">Xong! Chỉ cần cài 1 lần là bạn có ngay rào chắn thời gian mỗi ngày.</div>':""}</div>`;
+    t.innerHTML=`<div class="card"><div class="tabs"><button class="${app==="tt"?"a":""}" onclick="app='tt';step=0;c3t()">TikTok</button><button class="${app==="yt"?"a":""}" onclick="app='yt';step=0;c3t()">YouTube</button></div><div class="phone"><div class="dot"></div><span>Bước ${step+1}/${st.length}<br><span style="color:var(--pri);font-size:17px">${st[step]}</span></span></div><div style="display:flex;gap:8px"><button class="btn o" ${step?"":"disabled"} onclick="step--;c3t()">‹ Lùi</button><button class="btn" ${step<st.length-1?"":"disabled"} onclick="step++;c3t()">Tiếp ›</button></div>${step===st.length-1?'<div class="fb2 ok">Xong! Chỉ cần cài 1 lần là bạn có ngay rào chắn thời gian mỗi ngày.</div>':""}</div>`;
   }
 }
 function pop3(){clearTimeout(hold);const v=$("#v3");if(!v||v.querySelector(".menu"))return;v.insertAdjacentHTML("beforeend",`<div class="menu"><button onclick="clean3()">💔 Không quan tâm</button><button onclick="clean3()">🚩 Báo cáo vi phạm</button></div>`)}
-function clean3(){const v=$("#v3");v.innerHTML=scene({id:100,theme:["#064e3b","#0c4a6e"],kind:"space"})+'<div class="hid">Dòng tin đã được làm sạch ✓</div>';snd.whoosh();snd.ok()}
+function clean3(){const v=$("#v3");if(!v)return;v.innerHTML=scene({id:100,theme:["#064e3b","#0c4a6e"],kind:"space"})+'<div class="hid">Dòng tin đã được làm sạch ✓</div>';snd.whoosh();snd.ok()}
 function startCh(){
   const inp=$("#goalIn");
   if(inp&&inp.value.trim()!==""){
@@ -634,11 +754,11 @@ function startCh(){
   S.done=3;save();snd.win();confetti();setTimeout(()=>go("home"),650);
 }
 
-/* ===== CHẶNG 4: THỬ THÁCH 5 NGÀY (CAM KẾT TRUNG THỰC + 2 PHẦN NỔI BẬT + TỰ LƯU + GHI ĐÈ) ===== */
-let day=1,cnt=0,mins=0,autoTimer=null,dirtyDay=null;
+/* ===== CHẶNG 4: THỬ THÁCH 5 NGÀY (CAM KẾT TRUNG THỰC + 2 PHẦN NỔI BẬT + MỤC KHÔNG XEM PHIM NÀO + TỰ LƯU & GHI ĐÈ) ===== */
+let day=1,cnt=0,mins=0,noWatch=false,prevBeforeNoWatch=null,autoTimer=null,dirtyDay=null;
 
 function getDayMins(d){
-  if(!d)return 0;
+  if(!d||typeof d!=="object")return 0;
   if(d.phutGiamThucTe!==undefined&&d.phutGiamThucTe!==null&&d.phutGiamThucTe!=="")return Math.max(0,Number(d.phutGiamThucTe)||0);
   if(d.ketQuaGiamGio==="Đạt mục tiêu")return Number(S.goal)||0;
   if(d.ketQuaGiamGio==="Giảm một phần")return Math.round((Number(S.goal)||0)/2);
@@ -651,12 +771,13 @@ function calcKetQua(m){
 }
 function nextDay(){for(let i=1;i<=5;i++)if(!S.days[i])return i;return 5}
 function loadDayState(d){
-  day=d;
-  if(S.days[d]){
+  day=d;prevBeforeNoWatch=null;
+  if(S.days[d]&&typeof S.days[d]==="object"){
     cnt=Math.max(0,Number(S.days[d].soPhimDaLoc)||0);
     mins=getDayMins(S.days[d]);
+    noWatch=Boolean(S.days[d].khongXemPhimAI);
   }else{
-    cnt=0;mins=0;
+    cnt=0;mins=0;noWatch=false;
   }
 }
 function home(){if(!S.goal){go("c3");return}loadDayState(nextDay());draw()}
@@ -674,19 +795,19 @@ function acceptHonest(){
 }
 
 function draw(){
-  const st=S.stats, t=tot();
+  const st=S.stats||{soHocSinh:0,tongPhimDaLoc:0,tongPhutDaGiam:0}, t=tot();
   const minPresets=[0,10,15,20,30,45];
 
   const statsCard=`
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h3>📊 Số liệu chung toàn nhóm</h3>
-      <button class="ib" style="background:var(--pri);width:32px;height:32px;font-size:14px" onclick="loadStats(true)" title="Cập nhật">🔄</button>
+      <button class="ib" style="background:var(--pri);width:34px;height:34px;font-size:15px" onclick="loadStats(true)" title="Cập nhật">🔄</button>
     </div>
     <div class="stats">
-      <div><b id="s1">${st.soHocSinh}</b><span>👥 Học sinh tham gia</span></div>
-      <div><b id="s2">${st.tongPhimDaLoc}</b><span>🛡️ Phim đã lọc</span></div>
-      <div><b id="s3">${st.tongPhutDaGiam}</b><span>⏱️ Phút đã giảm</span></div>
+      <div><b id="s1">${st.soHocSinh||0}</b><span>👥 Học sinh tham gia</span></div>
+      <div><b id="s2">${st.tongPhimDaLoc||0}</b><span>🛡️ Phim đã lọc</span></div>
+      <div><b id="s3">${st.tongPhutDaGiam||0}</b><span>⏱️ Phút đã giảm</span></div>
     </div>
     <p id="us" style="font-size:13px;color:var(--mut);text-align:center;margin:6px 0 0"></p>
   </div>`;
@@ -696,13 +817,14 @@ function draw(){
     <div class="honest-box">
       <h3>🤝 Cam kết trung thực trước khi điền Thử thách 5 ngày</h3>
       <p>Toàn bộ số liệu thử thách đều <b>hoàn toàn ẩn danh</b> (chỉ lưu mã <b>${S.id}</b>), <b>không chấm điểm tốt – xấu</b> và không thu thập họ tên.</p>
-      <p>Nếu hôm nay bạn <b>chưa lọc phim nào (0 phim)</b> hoặc <b>chưa giảm được phút nào (0 phút)</b>, hãy cứ điền đúng con số thực tế đó — chính sự trung thực của bạn mới giúp nghiên cứu phản ánh đúng thực tế và có giá trị nhất!</p>
+      <p>Nếu hôm nay bạn <b>chưa lọc phim nào (0 phim)</b>, <b>chưa giảm được phút nào (0 phút)</b> hoặc <b>không mở xem phim AI nào</b>, hãy cứ điền đúng thực tế — chính sự trung thực của bạn mới giúp nghiên cứu phản ánh đúng nhất!</p>
       <label class="honest-check">
         <input type="checkbox" id="honestCb">
-        <span>Tôi cam kết sẽ điền số liệu trung thực theo đúng thực tế mỗi ngày (kể cả khi hôm đó là 0 phim hoặc 0 phút).</span>
+        <span>Tôi cam kết sẽ điền số liệu trung thực theo đúng thực tế mỗi ngày.</span>
       </label>
       <button class="btn g" onclick="acceptHonest()">✔ Tôi đồng ý · Mở bảng điểm danh 5 ngày</button>
-    </div>`+BACK+FOOT;
+    </div>
+    ${pager("Quay lại Chặng 3", "c3", "Chặng 4/4", "6 nhãn & Quy tắc", "rules", "")}`+FOOT;
     loadStats(false);
     return;
   }
@@ -711,17 +833,17 @@ function draw(){
     ?`✓ Ngày ${day} đã có dữ liệu — nếu bạn chỉnh sửa, hệ thống sẽ tự ghi đè (không cộng dồn).`
     :`Chọn số liệu bên dưới: hệ thống tự động lưu sau 2 giây kể cả khi bạn quên bấm nút Lưu.`;
 
-  M.innerHTML=statsCard+BACK+`
+  M.innerHTML=statsCard+`
   <div class="honest-bar">🤝 <b>Nguyên tắc trung thực:</b> Điền đúng số liệu thực tế hôm nay của bạn (kể cả khi là <b>0 phim / 0 phút</b>). Dữ liệu hoàn toàn ẩn danh, không chấm điểm.</div>
 
   <div class="days" id="dayBtns">
     ${[1,2,3,4,5].map(d=>`<button class="dy ${d===day?"a":""} ${S.days[d]?"d":""}" onclick="pickDay(${d})">Ngày ${d}</button>`).join("")}
   </div>
 
-  <div class="p1-card">
-    <span class="sec-tag">PHẦN 1 · LỌC PHIM AI</span>
+  <div class="p1-card ${noWatch?"dim":""}" id="p1Card">
+    <span class="sec-tag">PHẦN 1 · LỌC NỘI DUNG AI</span>
     <h3>Chủ động dừng / bấm “Không quan tâm”</h3>
-    <p style="font-size:15px;margin:4px 0 6px">Hôm nay bạn đã chủ động dừng xem hoặc bấm <b>“Không quan tâm”</b> bao nhiêu phim ngắn AI chưa phù hợp?</p>
+    <p style="font-size:15.5px;margin:4px 0 8px">Hôm nay bạn đã chủ động dừng xem hoặc bấm <b>“Không quan tâm”</b> bao nhiêu phim ngắn AI chưa phù hợp?</p>
     <div class="cnt">
       <button onclick="setPhim(cnt-1)">−</button>
       <input class="num-big" id="cntIn" type="number" inputmode="numeric" min="0" max="50" value="${cnt}" oninput="setPhim(this.value,true)">
@@ -732,10 +854,10 @@ function draw(){
     </div>
   </div>
 
-  <div class="p2-card">
-    <span class="sec-tag">PHẦN 2 · GIẢM GIỜ XEM</span>
+  <div class="p2-card ${noWatch?"dim":""}" id="p2Card">
+    <span class="sec-tag">PHẦN 2 · GIẢM THỜI GIAN XEM</span>
     <h3>Mục tiêu giảm giờ hôm nay (-${S.goal} phút/ngày)</h3>
-    <p style="font-size:15px;margin:4px 0 6px">Hôm nay bạn đã giảm được khoảng bao nhiêu phút xem phim ngắn AI?</p>
+    <p style="font-size:15.5px;margin:4px 0 8px">Hôm nay bạn đã giảm được khoảng bao nhiêu phút xem phim ngắn AI?</p>
     <div class="qchips" id="p2Chips">
       ${minPresets.map(n=>`<button class="qchip ${mins===n?"a":""}" onclick="setPhut(${n})">${n} phút</button>`).join("")}
       <button class="qchip hi ${mins===S.goal?"a":""}" onclick="setPhut(${S.goal})">🎯 Đủ mục tiêu (${S.goal}p)</button>
@@ -745,7 +867,17 @@ function draw(){
       <input class="num-big" id="minIn" type="number" inputmode="numeric" min="0" max="240" value="${mins}" oninput="setPhut(this.value,true)">
       <button onclick="setPhut(mins+5)">+</button>
     </div>
-    <div class="p2-res ${mins>=S.goal?"ok":mins>0?"part":""}" id="p2Res">${p2Label(mins)}</div>
+    <div class="p2-res ${mins>=S.goal?"ok":mins>0?"part":""}" id="p2Res">${p2Label(mins,noWatch)}</div>
+  </div>
+
+  <div class="no-watch-card ${noWatch?"on":""}" id="nwCard">
+    <button class="nw-btn" onclick="toggleNoWatch()">
+      <span class="nw-box">${noWatch?"✓":""}</span>
+      <span>🌿 Hôm nay mình KHÔNG xem phim ngắn AI nào</span>
+    </button>
+    <p class="nw-sub" id="nwSub">${noWatch
+      ?`Tuyệt vời! Hệ thống tự ghi nhận Ngày ${day}: <b>0 phim cần lọc</b> và <b>Đạt mục tiêu giảm giờ (-${S.goal} phút)</b>.`
+      :`Nếu cả ngày hôm nay bạn không mở xem phim ngắn AI nào, hãy chọn ô này để hệ thống ghi nhận đúng thực tế (không bị tính nhầm là “Chưa đạt”).`}</p>
   </div>
 
   <div class="auto-st" id="autoSt">${savedInfo}</div>
@@ -754,31 +886,96 @@ function draw(){
 
   <div class="card" id="totBox">
     ${renderTotHtml(t)}
-  </div>`+FOOT;
+  </div>
+  ${pager("Quay lại Chặng 3", "c3", "Chặng 4/4", "6 nhãn & Quy tắc", "rules", "")}`+FOOT;
   loadStats(false);
 }
 
-function p2Label(m){
+function p2Label(m,isNoWatch){
+  if(isNoWatch)return `🌿 Không xem phim ngắn AI nào hôm nay → Đạt mục tiêu (-${S.goal} phút)!`;
   if(m>=S.goal)return `🎉 Đạt mục tiêu! Hôm nay bạn đã giảm ${m} phút (mục tiêu ${S.goal} phút).`;
   if(m>0)return `👍 Giảm một phần: ${m}/${S.goal} phút — cố thêm chút nữa nhé!`;
   return `⏱️ Hiện đang ghi nhận 0 phút cho Ngày ${day} (nếu thực tế hôm nay chưa giảm, cứ bấm Lưu trung thực nhé).`;
 }
 
+function dailyPraise(targetDay,p,isNoWatch){
+  const t=tot();
+  if(t.doneDays>=5){
+    return `🏆 <b>Chúc mừng bạn đã hoàn thành trọn vẹn 5/5 ngày thử thách!</b> Trong 5 ngày qua, bạn đã chủ động lọc <b>${t.f} phim</b> và tiết kiệm <b>${t.m} phút</b>. Đây mới chỉ là bước khởi đầu — hãy tiếp tục duy trì thói quen xem chọn lọc và làm chủ thời gian mỗi ngày vì sức khỏe, giấc ngủ và việc học của chính mình nhé!`;
+  }
+  if(isNoWatch){
+    return `🌿 <b>Tuyệt vời!</b> Bạn đã hoàn thành Ngày ${targetDay}/5 mà không cần mở xem phim ngắn AI nào. Hãy giữ nhịp sống lành mạnh này cho ngày mai và cả sau 5 ngày vì chính bản thân mình nhé!`;
+  }
+  if(S.goal&&p.phutGiamThucTe>=S.goal){
+    return `👏 <b>Xuất sắc!</b> Bạn đã đạt mục tiêu Ngày ${targetDay}/5 — thêm một bước làm chủ thời gian và bảo vệ tâm trí của chính mình. Giữ vững phong độ cho ngày mai nhé!`;
+  }
+  if(p.soPhimDaLoc>0||p.phutGiamThucTe>0){
+    return `👍 <b>Rất đáng khen!</b> Mỗi lần chủ động dừng xem hay bớt vài phút ở Ngày ${targetDay}/5 đều đang giúp bạn xây thói quen tốt lâu dài cho bản thân. Cố thêm chút nữa vào ngày mai nhé!`;
+  }
+  return `🤝 <b>Cảm ơn bạn đã ghi nhận trung thực Ngày ${targetDay}/5!</b> Hôm nay chưa giảm được cũng không sao — ngày mai chỉ cần bắt đầu từ 10–15 phút hoặc lọc bỏ 1–2 phim chưa phù hợp là đã rất đáng khen rồi.`;
+}
+
 function renderTotHtml(t){
-  return `<h3>🏅 Tổng kết 5 ngày của ${S.id}</h3>
-  <p>🛡️ Tổng phim đã chủ động lọc: <b>${t.f} phim</b><br>⏱️ Tổng thời gian đã giảm: <b>${t.m} phút</b><br>🎯 Số ngày đạt mục tiêu: <b>${t.ok}/5 ngày</b></p>
+  const doneBanner=t.doneDays>=5
+    ?`<div class="habit-box"><b class="ht">🏆 Chúc mừng bạn đã hoàn thành Thử thách 5 ngày!</b>Tuyệt vời! Trong 5 ngày qua, bạn đã chủ động lọc <b>${t.f} phim AI</b> chưa phù hợp và tiết kiệm được <b>${t.m} phút</b> cho bản thân. Thử thách 5 ngày chỉ là bước khởi đầu để tạo đà — hãy tiếp tục duy trì thói quen xem có chọn lọc, ngủ sớm trước 22g00 và làm chủ điện thoại mỗi ngày vì sức khỏe, giấc ngủ và việc học của chính mình nhé!</div>`
+    :`<div class="habit-tip">✨ <b>Nhắc nhỏ:</b> Mỗi ngày kiên trì lọc nội dung &amp; giảm giờ xem không chỉ để hoàn thành 5 ngày thử thách, mà đang giúp bạn xây thói quen tự giác lâu dài cho chính bản thân mình!</div>`;
+  return `${doneBanner}
+  <h3>🏅 Tổng kết 5 ngày của ${S.id}</h3>
+  <p>📅 Tiến độ điểm danh: <b>${t.doneDays}/5 ngày</b><br>🛡️ Tổng phim đã chủ động lọc: <b>${t.f} phim</b><br>⏱️ Tổng thời gian đã giảm: <b>${t.m} phút</b><br>🎯 Số ngày đạt mục tiêu: <b>${t.ok}/5 ngày</b></p>
   <button class="btn o" onclick="card()">Tải Thẻ tổng kết &amp; Quy tắc (PNG)</button>`;
 }
 
+function syncNoWatchUI(){
+  const nw=$("#nwCard"), p1=$("#p1Card"), p2=$("#p2Card"), sub=$("#nwSub");
+  if(nw){
+    nw.classList.toggle("on",noWatch);
+    const box=nw.querySelector(".nw-box");if(box)box.textContent=noWatch?"✓":"";
+  }
+  if(p1)p1.classList.toggle("dim",noWatch);
+  if(p2)p2.classList.toggle("dim",noWatch);
+  if(sub)sub.innerHTML=noWatch
+    ?`Tuyệt vời! Hệ thống tự ghi nhận Ngày ${day}: <b>0 phim cần lọc</b> và <b>Đạt mục tiêu giảm giờ (-${S.goal} phút)</b>.`
+    :`Nếu cả ngày hôm nay bạn không mở xem phim ngắn AI nào, hãy chọn ô này để hệ thống ghi nhận đúng thực tế (không bị tính nhầm là “Chưa đạt”).`;
+}
+
+function toggleNoWatch(){
+  noWatch=!noWatch;
+  if(noWatch){
+    prevBeforeNoWatch={cnt,mins};
+    cnt=0;
+    mins=Number(S.goal)||0;
+    snd.ok();
+  }else{
+    if(prevBeforeNoWatch){cnt=prevBeforeNoWatch.cnt;mins=prevBeforeNoWatch.mins}
+    else{cnt=0;mins=0}
+    prevBeforeNoWatch=null;
+  }
+  const cIn=$("#cntIn");if(cIn)cIn.value=cnt;
+  const mIn=$("#minIn");if(mIn)mIn.value=mins;
+  document.querySelectorAll("#p1Chips .qchip").forEach((b,i)=>b.classList.toggle("a",[0,1,2,3,5,8][i]===cnt));
+  const minPresets=[0,10,15,20,30,45];
+  document.querySelectorAll("#p2Chips .qchip").forEach((b,i)=>{
+    if(i<minPresets.length)b.classList.toggle("a",mins===minPresets[i]);
+    else b.classList.toggle("a",mins===S.goal);
+  });
+  const r=$("#p2Res");
+  if(r){r.className="p2-res "+(mins>=S.goal?"ok":mins>0?"part":"");r.textContent=p2Label(mins,noWatch)}
+  syncNoWatchUI();
+  touchDay();
+}
+
 function setPhim(val,fromInput){
+  noWatch=false;prevBeforeNoWatch=null;syncNoWatchUI();
   const n=Math.max(0,Math.min(50,parseInt(val,10)||0));
   cnt=n;
   const inp=$("#cntIn");if(inp&&!fromInput)inp.value=cnt;
   document.querySelectorAll("#p1Chips .qchip").forEach((b,i)=>b.classList.toggle("a",[0,1,2,3,5,8][i]===cnt));
+  const r=$("#p2Res");if(r)r.textContent=p2Label(mins,false);
   touchDay();
 }
 
 function setPhut(val,fromInput){
+  noWatch=false;prevBeforeNoWatch=null;syncNoWatchUI();
   const n=Math.max(0,Math.min(240,parseInt(val,10)||0));
   mins=n;
   const inp=$("#minIn");if(inp&&!fromInput)inp.value=mins;
@@ -789,13 +986,13 @@ function setPhut(val,fromInput){
     else b.classList.toggle("a",mins===S.goal);
   });
   const r=$("#p2Res");
-  if(r){r.className="p2-res "+(mins>=S.goal?"ok":mins>0?"part":"");r.textContent=p2Label(mins)}
+  if(r){r.className="p2-res "+(mins>=S.goal?"ok":mins>0?"part":"");r.textContent=p2Label(mins,false)}
   touchDay();
 }
 
 function touchDay(){
   const ketQua=calcKetQua(mins);
-  S.days[day]={soPhimDaLoc:cnt,phutGiamThucTe:mins,ketQuaGiamGio:ketQua,updatedAt:Date.now()};
+  S.days[day]={soPhimDaLoc:cnt,phutGiamThucTe:mins,ketQuaGiamGio:ketQua,khongXemPhimAI:noWatch,updatedAt:Date.now()};
   save();
   const dBtns=document.querySelectorAll("#dayBtns .dy");
   if(dBtns[day-1])dBtns[day-1].classList.add("d");
@@ -810,7 +1007,7 @@ function touchDay(){
 }
 
 function buildPayload(d){
-  const rec=S.days[d]||{soPhimDaLoc:0,phutGiamThucTe:0,ketQuaGiamGio:"Chưa đạt"};
+  const rec=(S.days[d]&&typeof S.days[d]==="object")?S.days[d]:{soPhimDaLoc:0,phutGiamThucTe:0,ketQuaGiamGio:"Chưa đạt",khongXemPhimAI:false};
   const phut=getDayMins(rec);
   return {
     maAnDanh:S.id,
@@ -837,7 +1034,7 @@ window.addEventListener("pagehide",flushAutoSave);
 
 async function manualSave(){
   clearTimeout(autoTimer);autoTimer=null;dirtyDay=null;
-  S.days[day]={soPhimDaLoc:cnt,phutGiamThucTe:mins,ketQuaGiamGio:calcKetQua(mins),updatedAt:Date.now()};
+  S.days[day]={soPhimDaLoc:cnt,phutGiamThucTe:mins,ketQuaGiamGio:calcKetQua(mins),khongXemPhimAI:noWatch,updatedAt:Date.now()};
   save();
   const dBtns=document.querySelectorAll("#dayBtns .dy");
   if(dBtns[day-1])dBtns[day-1].classList.add("d");
@@ -864,9 +1061,13 @@ async function syncDay(targetDay,isAuto){
   if(ok&&j&&j.stats){
     setStats(j.stats);
     if(st)st.textContent=`✓ Đã ${isAuto?"tự động ":""}lưu & ghi đè Ngày ${targetDay} lúc ${nowStr}`;
+    const isNW=Boolean(S.days[targetDay]&&S.days[targetDay].khongXemPhimAI);
+    const praise=dailyPraise(targetDay,p,isNW);
     if(!isAuto){
       snd.win();confetti();
-      if(msg)msg.innerHTML=`<div class="fb2 ok">✔ Đã lưu điểm danh Ngày ${targetDay} (${p.soPhimDaLoc} phim · ${p.phutGiamThucTe} phút). Cảm ơn bạn đã điền trung thực!</div>`;
+      if(msg)msg.innerHTML=`<div class="fb2 ok">✔ Đã lưu điểm danh Ngày ${targetDay} (${p.soPhimDaLoc} phim · ${p.phutGiamThucTe} phút).<br><div style="margin-top:6px">${praise}</div></div>`;
+    }else if(msg){
+      msg.innerHTML=`<div class="fb2 ok">${praise}</div>`;
     }
   }else{
     if(st)st.textContent=`⚠️ Đã lưu tạm Ngày ${targetDay} trên máy lúc ${nowStr} (chưa có mạng).`;
@@ -875,17 +1076,25 @@ async function syncDay(targetDay,isAuto){
 }
 
 function tot(){
-  let f=0,m=0,ok=0;
-  Object.values(S.days).forEach(d=>{
+  let f=0,m=0,ok=0,doneDays=0;
+  [1,2,3,4,5].forEach(k=>{
+    const d=S.days&&S.days[k];
+    if(!d||typeof d!=="object")return;
+    doneDays++;
     f+=Math.max(0,Number(d.soPhimDaLoc)||0);
     const dm=getDayMins(d);
     m+=dm;
     if(S.goal&&dm>=S.goal)ok++;
   });
-  return {f,m,ok};
+  return {f,m,ok,doneDays};
 }
 function countUp(id,to){const e=$("#"+id);if(!e)return;const from=+e.textContent||0,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700);e.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)})(t0)}
-function setStats(st){S.stats=st;save();countUp("s1",st.soHocSinh);countUp("s2",st.tongPhimDaLoc);countUp("s3",st.tongPhutDaGiam)}
+function setStats(st){
+  if(!st||typeof st!=="object")return;
+  S.stats={soHocSinh:Number(st.soHocSinh)||0,tongPhimDaLoc:Number(st.tongPhimDaLoc)||0,tongPhutDaGiam:Number(st.tongPhutDaGiam)||0};
+  save();
+  countUp("s1",S.stats.soHocSinh);countUp("s2",S.stats.tongPhimDaLoc);countUp("s3",S.stats.tongPhutDaGiam);
+}
 function localStats(){const t=tot();return{soHocSinh:1,tongPhimDaLoc:t.f,tongPhutDaGiam:t.m}}
 async function loadStats(manual){
   const u=$("#us");
@@ -902,15 +1111,16 @@ function rules(){
   const age=S.age||15;
   M.innerHTML=`
   <h2>6 mức nhãn &amp; Quy tắc bỏ túi</h2>
-  <p style="font-size:14.5px;color:var(--mut);margin-top:0">Đang hiển thị màu phù hợp với <b>${ageText(age)}</b> (chạm thẻ để lật):</p>
+  <p style="font-size:15px;color:var(--mut);margin-top:0">Đang hiển thị màu phù hợp với <b>${ageText(age)}</b> (chạm thẻ để lật):</p>
   ${flips(age)}
   <div class="card">
     <h3>7 nhóm tiêu chí cần soi nhanh</h3>
     <p>${CRITERIA.map((x,i)=>`${i+1}. ${x}`).join("<br>")}</p>
   </div>
+  ${COMMENT_WARN}
   <div class="note">${NOTE}</div>
   <button class="btn" onclick="card()">Tải Thẻ tổng kết &amp; Quy tắc (PNG)</button>
-  ${BACK}`+FOOT;
+  ${pager("Quay lại Chặng 4", "home", "Quy tắc", "Quay lại Chặng 1", "c1", "")}`+FOOT;
 }
 
 function card(){
@@ -919,44 +1129,44 @@ function card(){
   const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#4F46E5");g.addColorStop(1,"#06B6D4");
   x.fillStyle=g;x.fillRect(0,0,1080,1350);
   x.fillStyle="#fff";rr(x,60,60,960,1230,40);x.fill();
-  x.fillStyle="#4F46E5";x.font="bold 56px system-ui,sans-serif";while(x.measureText("XEM PHIM AI CHUẨN TUỔI").width>880)x.font="bold "+(parseInt(x.font.match(/\d+/)[0],10)-2)+"px system-ui,sans-serif";x.fillText("XEM PHIM AI CHUẨN TUỔI",100,165);
-  x.fillStyle="#64748B";x.font="30px system-ui,sans-serif";x.fillText("Xem chuẩn độ tuổi · Mã "+S.id+" · Lớp "+(S.grade||"?")+" ("+ageText(S.age||15)+")",100,220);
+  x.fillStyle="#4F46E5";x.font="bold 54px 'Segoe UI',Roboto,Arial,sans-serif";x.fillText("XEM PHIM AI CHUẨN TUỔI",100,165);
+  x.fillStyle="#64748B";x.font="29px 'Segoe UI',Roboto,Arial,sans-serif";x.fillText("Soi nhãn · Lọc thuật toán · Mã "+S.id+" · Lớp "+(S.grade||"?")+" ("+ageText(S.age||15)+")",100,220);
   const bx=[["🛡️ Phim đã lọc",t.f],["⏱️ Phút đã giảm",t.m],["🎯 Đạt mục tiêu",t.ok+"/5"]];
   bx.forEach((b,i)=>{
     x.fillStyle="#EEF2FF";rr(x,100+i*300,265,280,195,24);x.fill();
-    x.fillStyle="#4F46E5";x.font="bold 68px system-ui,sans-serif";x.fillText(String(b[1]),120+i*300,375);
-    x.fillStyle="#334155";x.font="25px system-ui,sans-serif";x.fillText(b[0],120+i*300,432);
+    x.fillStyle="#4F46E5";x.font="bold 68px 'Segoe UI',Roboto,Arial,sans-serif";x.fillText(String(b[1]),120+i*300,375);
+    x.fillStyle="#334155";x.font="25px 'Segoe UI',Roboto,Arial,sans-serif";x.fillText(b[0],120+i*300,432);
   });
-  x.fillStyle="#1E293B";x.font="bold 42px system-ui,sans-serif";x.fillText("Quy tắc soi nhanh phim ngắn AI",100,565);
+  x.fillStyle="#1E293B";x.font="bold 40px 'Segoe UI',Roboto,Arial,sans-serif";x.fillText("8 quy tắc bỏ túi khi xem phim ngắn AI",100,545);
   const L=[
-    "1. Nhãn “Nội dung do AI tạo ra” chỉ báo nguồn gốc, KHÔNG thay thế nhãn độ tuổi.",
-    "2. Ranh giới: K dưới 13 xem cùng cha mẹ · T13 từ đủ 13 · T16 từ đủ 16 · T18 từ đủ 18.",
-    "3. T13 không mở cho dưới 13 tuổi dù đi cùng người lớn; K không phải phim kinh dị.",
-    "4. Cảnh giác bẫy ẩn mức C: quảng cáo lô tô/cờ bạc, xuyên tạc lịch sử.",
-    "5. Nhãn do người đăng tự gắn (VD: “Mọi lứa tuổi”) chưa qua thẩm định.",
-    "6. Thấy nội dung vượt tuổi: dừng xem, bấm Không quan tâm. Mức C: bấm Báo cáo.",
-    "7. Cài giới hạn giờ xem và Giờ ngủ 22g00 để làm chủ thời gian."
+    "1. Nhãn “Nội dung do AI tạo ra” KHÔNG thay thế nhãn độ tuổi.",
+    "2. 6 mức nhãn: P, K (dưới 13 cần cha mẹ), T13, T16, T18, C (cấm).",
+    "3. T13 không cho trẻ dưới 13 tuổi; T16/T18 phải đúng độ tuổi.",
+    "4. Bẫy ẩn mức C: quảng cáo lô tô/cờ bạc, xuyên tạc lịch sử.",
+    "5. Không bấm link xem tiếp hay cài app dưới phần bình luận.",
+    "6. Nhãn tự gắn (16+, mọi lứa tuổi...) chưa qua thẩm định độ tuổi.",
+    "7. Gặp phim vượt tuổi/cấm: dừng xem, bấm Không quan tâm/Báo cáo.",
+    "8. Cài giới hạn giờ xem & Giờ ngủ 22g00 để làm chủ thời gian."
   ];
-  x.font="26px system-ui,sans-serif";x.fillStyle="#334155";
-  let yy=625;
-  L.forEach(l=>{
-    let line="";
-    l.split(" ").forEach(w=>{
-      const tst=line?line+" "+w:w;
-      if(x.measureText(tst).width>880&&line){x.fillText(line,100,yy);yy+=36;line="    "+w}
-      else line=tst;
-    });
-    x.fillText(line,100,yy);yy+=48;
-  });
-  x.fillStyle="#10B981";x.font="bold 28px system-ui,sans-serif";
-  x.fillText("Lưu thẻ này để tham chiếu khi làm Khảo sát lần 2.",100,1215);
-  x.fillStyle="#64748B";x.font="23px system-ui,sans-serif";
-  x.fillText("Thấy nội dung gây khó chịu? Hãy chia sẻ với cha mẹ, thầy cô.",100,1262);
-  const a=document.createElement("a");a.download="the-soi-nhan-ai-"+S.id+".png";a.href=c.toDataURL("image/png");a.click();snd.ok();
+  x.font="26px 'Segoe UI',Roboto,Arial,sans-serif";x.fillStyle="#334155";
+  L.forEach((l,i)=>x.fillText(l,100,605+i*58));
+  x.fillStyle="#059669";x.font="bold 28px 'Segoe UI',Roboto,Arial,sans-serif";
+  x.fillText(t.doneDays>=5?"Chúc mừng hoàn thành 5/5 ngày! Hãy tiếp tục duy trì mỗi ngày nhé.":"Thử thách 5 ngày là bước khởi đầu — hãy duy trì vì chính mình!",100,1115);
+  x.fillStyle="#4F46E5";x.font="bold 25px 'Segoe UI',Roboto,Arial,sans-serif";
+  x.fillText("Lưu thẻ này để tham chiếu khi làm Khảo sát lần 2.",100,1168);
+  x.fillStyle="#64748B";x.font="24px 'Segoe UI',Roboto,Arial,sans-serif";
+  x.fillText("Thấy nội dung gây khó chịu? Hãy chia sẻ với cha mẹ, thầy cô.",100,1225);
+  const a=document.createElement("a");a.download="the-xem-phim-ai-chuan-tuoi-"+S.id+".png";a.href=c.toDataURL("image/png");a.click();snd.ok();
 }
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 
-go(S.done>=3&&S.goal?"home":S.done>=2?"c3":"c1");
+try{
+  go(S.done>=3&&S.goal?"home":S.done>=2?"c3":"c1");
+}catch(err){
+  S=makeDefaultState();
+  save();
+  go("c1");
+}
 </script>
 </body>
 </html>
