@@ -218,6 +218,7 @@ const KEY = DEMO_MODE ? "soinhanai_demo_v1" : "soinhanai_v1";
 const GR={10:{age:15},11:{age:16},12:{age:17}};
 const AGE_OK={15:["P","K","T13"],16:["P","K","T13","T16"],17:["P","K","T13","T16"],18:["P","K","T13","T16","T18"]};
 const IS_ZALO = /Zalo/i.test(navigator.userAgent || "");
+const CHALLENGE_START = "2026-12-10"; // Mở khóa Ngày 1 từ 00:00 ngày 10/12/2026 (Ngày 1: 10/12 -> Ngày 5: 14/12)
 
 /* ===== QUẢN LÝ NGÀY DƯƠNG LỊCH & KHÓA/MỞ KHÓA 5 NGÀY ===== */
 function todayKey(){
@@ -248,8 +249,8 @@ function addDaysFull(startKey,offsetDays){
   return String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();
 }
 function ensureStartDate(){
-  if(!parseDateKey(S.startDate)){
-    S.startDate=todayKey();
+  if(S.startDate!==CHALLENGE_START){
+    S.startDate=CHALLENGE_START;
     save();
   }
   return S.startDate;
@@ -258,7 +259,8 @@ function maxUnlockedDay(){
   if(DEMO_MODE)return 5;
   const sd=ensureStartDate();
   const elapsed=diffCalDays(sd,todayKey());
-  let maxD=Math.min(5,Math.max(1,elapsed+1));
+  if(elapsed<0)return 0;
+  let maxD=Math.min(5,elapsed+1);
   // Giữ mở nếu trước đó đã từng lưu ngày lớn hơn (tránh lỗi khi đồng hồ máy bị chỉnh lùi)
   [1,2,3,4,5].forEach(k=>{if(S.days&&S.days[k]&&k>maxD)maxD=k;});
   return maxD;
@@ -274,7 +276,7 @@ function makeDefaultState(){
     flipped:[],
     c2FirstScore:null,
     honestOk:false,
-    startDate:null,
+    startDate:CHALLENGE_START,
     days:{},
     stats:{soHocSinh:0,tongNgayKhongXem:0,tongLuotNgay:0,tongPhimDaLoc:0,tongPhutDaGiam:0},
     tipOff:false,
@@ -293,7 +295,7 @@ function normalizeState(raw){
   const goal=(!isNaN(goalNum)&&goalNum>=5&&goalNum<=180)?goalNum:null;
   const days=(raw.days&&typeof raw.days==="object"&&!Array.isArray(raw.days))?raw.days:{};
   const st=(raw.stats&&typeof raw.stats==="object")?raw.stats:{};
-  const sd=parseDateKey(raw.startDate)?raw.startDate:(Object.keys(days).length>0?todayKey():null);
+  const sd=CHALLENGE_START;
   const doneVal=Number(raw.done)||0;
   const validLabs=["P","K","T13","T16","T18","C"];
   let flipped=Array.isArray(raw.flipped)?Array.from(new Set(raw.flipped.filter(x=>validLabs.includes(x)))):[];
@@ -975,11 +977,16 @@ function calcKetQua(m,isNW){
 }
 function nextDay(){
   const maxD=maxUnlockedDay();
+  if(maxD<1)return 0;
   for(let i=1;i<=maxD;i++)if(!S.days[i])return i;
   return maxD;
 }
 function loadDayState(d){
   const maxD=maxUnlockedDay();
+  if(maxD<1){
+    day=0;cnt=0;mins=0;noWatch=false;prevBeforeNoWatch=null;
+    return;
+  }
   day=Math.min(Math.max(1,d),maxD);
   prevBeforeNoWatch=null;
   if(S.days[day]&&typeof S.days[day]==="object"){
@@ -1004,7 +1011,11 @@ function showLockNotice(targetDay){
   const sd=ensureStartDate();
   const openFull=addDaysFull(sd,targetDay-1);
   const maxD=maxUnlockedDay();
-  lockMsg=`🔒 Ngày ${targetDay} chưa đến hạn — sẽ tự động mở khóa từ 00:00 ngày ${openFull}. Hôm nay bạn chỉ có thể điền Ngày ${maxD}${maxD>1?` hoặc điền bù các ngày trước (Ngày 1–${maxD-1})`:""}.`;
+  if(maxD<1){
+    lockMsg=`🔒 Ngày ${targetDay} chưa đến hạn — Thử thách 5 ngày mở khóa Ngày 1 từ 00:00 ngày ${addDaysFull(sd,0)} (Ngày ${targetDay} mở từ 00:00 ngày ${openFull}).`;
+  }else{
+    lockMsg=`🔒 Ngày ${targetDay} chưa đến hạn — sẽ tự động mở khóa từ 00:00 ngày ${openFull}. Hôm nay bạn chỉ có thể điền Ngày ${maxD}${maxD>1?` hoặc điền bù các ngày trước (Ngày 1–${maxD-1})`:""}.`;
+  }
   snd.bad();
   const box=$("#lockTip");
   if(box){
@@ -1070,8 +1081,8 @@ function draw(){
     <div class="honest-box">
       <h3>🤝 Cam kết trung thực trước khi điền Thử thách 5 ngày</h3>
       <p>Toàn bộ số liệu thử thách đều hoàn toàn ẩn danh (chỉ lưu mã ${S.id}), không chấm điểm tốt – xấu và không thu thập họ tên.</p>
-      <p>Thử thách mở khóa mỗi ngày 1 chặng (bắt đầu từ hôm nay ${addDaysLabel(sd,0)}; ngày tiếp theo tự mở sau 00:00, nếu quên bạn có thể điền bù ngày đã qua nhưng không thể điền trước ngày tương lai).</p>
-      <p>Nếu hôm nay bạn chưa lọc phim nào (0 phim), chưa giảm được phút nào (0 phút) hoặc không mở xem phim AI nào, hãy cứ điền đúng thực tế — chính sự trung thực của bạn mới giúp nghiên cứu phản ánh đúng nhất!</p>
+      <p>Thử thách 5 ngày mở khóa lần lượt từng ngày từ ${addDaysLabel(sd,0)} đến ${addDaysLabel(sd,4)} (mỗi ngày mới tự mở sau 00:00; nếu quên bạn có thể điền bù ngày đã qua nhưng không thể điền trước ngày tương lai).</p>
+      <p>Nếu ngày nào bạn chưa lọc phim nào (0 phim), chưa giảm được phút nào (0 phút) hoặc không mở xem phim AI nào, hãy cứ điền đúng thực tế — chính sự trung thực của bạn mới giúp nghiên cứu phản ánh đúng nhất!</p>
       <label class="honest-check">
         <input type="checkbox" id="honestCb">
         <span>Tôi cam kết sẽ điền số liệu trung thực theo đúng thực tế mỗi ngày.</span>
@@ -1085,14 +1096,9 @@ function draw(){
 
   const schedBar=DEMO_MODE
     ?`<div class="sched-bar demo-bar">🎬 Chế độ trình diễn (?demo=1): Mở khóa đủ 5/5 ngày để xem trước · Dữ liệu chỉ lưu cục bộ, không gửi lên Google Sheets.</div>`
-    :`<div class="sched-bar">📅 Lịch mở khóa 5 ngày: Bắt đầu từ ${addDaysLabel(sd,0)} · Hiện mở đến Ngày ${maxD}/5.${maxD<5?` Ngày ${maxD+1} tự mở từ 00:00 ngày ${addDaysLabel(sd,maxD)}.`:` Đã mở đủ cả 5 ngày!`} Bạn có thể điền bù ngày trước nếu quên.</div>`;
-
-  const isBackfill=!DEMO_MODE&&day<maxD&&!S.days[day];
-  const savedInfo=S.days[day]
-    ?`✓ Ngày ${day} (${addDaysLabel(sd,day-1)}) đã có dữ liệu — nếu chỉnh sửa, hệ thống sẽ tự ghi đè (không cộng dồn).`
-    :(isBackfill
-      ?`📝 Bạn đang điền bù cho Ngày ${day} (${addDaysLabel(sd,day-1)}): chọn số liệu thực tế bên dưới, hệ thống sẽ tự lưu sau 2 giây.`
-      :`Chọn số liệu Ngày ${day} (${addDaysLabel(sd,day-1)}) bên dưới: hệ thống tự động lưu sau 2 giây kể cả khi bạn quên bấm nút Lưu.`);
+    :(maxD<1
+      ?`<div class="sched-bar">📅 Lịch mở khóa 5 ngày: Bắt đầu mở Ngày 1 từ 00:00 ngày ${addDaysFull(sd,0)} (Ngày 1: ${addDaysLabel(sd,0)} → Ngày 5: ${addDaysLabel(sd,4)}). Hiện chưa đến ngày mở khóa, bạn hãy lưu link để quay lại điểm danh từ ngày ${addDaysLabel(sd,0)} nhé.</div>`
+      :`<div class="sched-bar">📅 Lịch mở khóa 5 ngày: Từ ${addDaysLabel(sd,0)} đến ${addDaysLabel(sd,4)} · Hiện mở đến Ngày ${maxD}/5.${maxD<5?` Ngày ${maxD+1} tự mở từ 00:00 ngày ${addDaysLabel(sd,maxD)}.`:` Đã mở đủ cả 5 ngày!`} Bạn có thể điền bù ngày trước nếu quên.</div>`);
 
   const dayButtons=[1,2,3,4,5].map(d=>{
     const locked=d>maxD;
@@ -1102,6 +1108,31 @@ function draw(){
     const sub=locked?`🔒 ${addDaysLabel(sd,d-1)}`:(missed?"Điền bù":addDaysLabel(sd,d-1));
     return `<button class="${cls}" onclick="pickDay(${d})"><span>Ngày ${d}</span><small>${sub}</small></button>`;
   }).join("");
+
+  if(maxD<1){
+    M.innerHTML=miniSaveBar+statsCard+`
+    ${schedBar}
+    <div class="days" id="dayBtns">${dayButtons}</div>
+    <div class="lock-tip" id="lockTip" ${lockMsg?"":"hidden"}>${lockMsg}</div>
+    <div class="card" style="text-align:center;border:2px dashed #818CF8;background:#EEF2FF">
+      <h3>⏳ Chưa đến ngày mở khóa Thử thách 5 ngày</h3>
+      <p>Bạn đã hoàn thành Chặng 1–3 và ký cam kết trung thực. Bảng điểm danh Ngày 1 sẽ tự động mở khóa từ 00:00 ngày ${addDaysFull(sd,0)}.</p>
+      <p style="font-size:14.5px;color:var(--mut)">Hãy lưu lại link trang web trên Safari hoặc Chrome để giữ nguyên mã ${S.id} và quay lại điểm danh từ ngày ${addDaysLabel(sd,0)} nhé!</p>
+    </div>
+    <div class="card" id="totBox">
+      ${renderTotHtml(t)}
+    </div>
+    ${pager("Quay lại Chặng 3", "c3", "Chặng 4/4", "6 nhãn & Quy tắc", "rules", "")}`+FOOT;
+    loadStats(false);
+    return;
+  }
+
+  const isBackfill=!DEMO_MODE&&day<maxD&&!S.days[day];
+  const savedInfo=S.days[day]
+    ?`✓ Ngày ${day} (${addDaysLabel(sd,day-1)}) đã có dữ liệu — nếu chỉnh sửa, hệ thống sẽ tự ghi đè (không cộng dồn).`
+    :(isBackfill
+      ?`📝 Bạn đang điền bù cho Ngày ${day} (${addDaysLabel(sd,day-1)}): chọn số liệu thực tế bên dưới, hệ thống sẽ tự lưu sau 2 giây.`
+      :`Chọn số liệu Ngày ${day} (${addDaysLabel(sd,day-1)}) bên dưới: hệ thống tự động lưu sau 2 giây kể cả khi bạn quên bấm nút Lưu.`);
 
   M.innerHTML=miniSaveBar+statsCard+`
   <div class="honest-bar">🤝 Nguyên tắc trung thực: Điền đúng số liệu thực tế của Ngày ${day} (kể cả khi là 0 phim / 0 phút). Dữ liệu hoàn toàn ẩn danh, không chấm điểm.</div>
@@ -1212,7 +1243,7 @@ function syncNoWatchUI(){
 }
 
 function toggleNoWatch(){
-  if(day>maxUnlockedDay()){showLockNotice(day);return}
+  if(day<1||day>maxUnlockedDay()){showLockNotice(Math.max(1,day));return}
   noWatch=!noWatch;
   if(noWatch){
     prevBeforeNoWatch={cnt,mins};
@@ -1239,7 +1270,7 @@ function toggleNoWatch(){
 }
 
 function setPhim(val,fromInput){
-  if(day>maxUnlockedDay()){showLockNotice(day);return}
+  if(day<1||day>maxUnlockedDay()){showLockNotice(Math.max(1,day));return}
   noWatch=false;prevBeforeNoWatch=null;syncNoWatchUI();
   const n=Math.max(0,Math.min(50,parseInt(val,10)||0));
   cnt=n;
@@ -1250,7 +1281,7 @@ function setPhim(val,fromInput){
 }
 
 function setPhut(val,fromInput){
-  if(day>maxUnlockedDay()){showLockNotice(day);return}
+  if(day<1||day>maxUnlockedDay()){showLockNotice(Math.max(1,day));return}
   noWatch=false;prevBeforeNoWatch=null;syncNoWatchUI();
   const n=Math.max(0,Math.min(240,parseInt(val,10)||0));
   mins=n;
@@ -1267,7 +1298,7 @@ function setPhut(val,fromInput){
 }
 
 function touchDay(){
-  if(day>maxUnlockedDay()){showLockNotice(day);return}
+  if(day<1||day>maxUnlockedDay()){showLockNotice(Math.max(1,day));return}
   if(noWatch){cnt=0;mins=0}
   const ketQua=calcKetQua(mins,noWatch);
   S.days[day]={soPhimDaLoc:noWatch?0:cnt,phutGiamThucTe:noWatch?0:mins,ketQuaGiamGio:ketQua,khongXemPhimAI:noWatch,updatedAt:Date.now()};
@@ -1340,7 +1371,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 window.addEventListener("pagehide",flushAutoSave);
 
 async function manualSave(){
-  if(day>maxUnlockedDay()){showLockNotice(day);return}
+  if(day<1||day>maxUnlockedDay()){showLockNotice(Math.max(1,day));return}
   clearTimeout(autoTimer);autoTimer=null;dirtyDay=null;
   if(noWatch){cnt=0;mins=0}
   S.days[day]={soPhimDaLoc:noWatch?0:cnt,phutGiamThucTe:noWatch?0:mins,ketQuaGiamGio:calcKetQua(mins,noWatch),khongXemPhimAI:noWatch,updatedAt:Date.now()};
