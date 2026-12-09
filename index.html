@@ -75,7 +75,10 @@ p{line-height:1.58;margin:6px 0;font-size:16px}
 .legend{display:flex;justify-content:space-between;font-size:14.5px;font-weight:700;gap:6px}
 /* 6 thẻ nhãn lưới 2 cột chữ lớn dễ đọc */
 .flips{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
-.fl{perspective:800px;height:204px;cursor:pointer}
+.fl{perspective:800px;height:204px;cursor:pointer;position:relative}
+.fl.seen::after{content:"✓";position:absolute;top:-7px;right:-5px;background:var(--ok);color:#fff;border-radius:50%;width:22px;height:22px;line-height:22px;text-align:center;font-size:12.5px;font-weight:700;box-shadow:0 2px 6px #0003;z-index:5;pointer-events:none}
+.flip-prog{border-radius:12px;padding:10px 12px;margin:12px 0 6px;font-size:14.5px;line-height:1.48;background:#FFFBEB;border:1.5px solid #FCD34D;color:#92400E}
+.flip-prog.ok{background:#ECFDF5;border-color:#10B981;color:#065F46}
 .fi{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .fl.on .fi{transform:rotateY(180deg)}
 .ff,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;flex-direction:column}
@@ -268,6 +271,7 @@ function makeDefaultState(){
     age:null,
     goal:null,
     done:0,
+    flipped:[],
     c2FirstScore:null,
     honestOk:false,
     startDate:null,
@@ -290,12 +294,17 @@ function normalizeState(raw){
   const days=(raw.days&&typeof raw.days==="object"&&!Array.isArray(raw.days))?raw.days:{};
   const st=(raw.stats&&typeof raw.stats==="object")?raw.stats:{};
   const sd=parseDateKey(raw.startDate)?raw.startDate:(Object.keys(days).length>0?todayKey():null);
+  const doneVal=Number(raw.done)||0;
+  const validLabs=["P","K","T13","T16","T18","C"];
+  let flipped=Array.isArray(raw.flipped)?Array.from(new Set(raw.flipped.filter(x=>validLabs.includes(x)))):[];
+  if(doneVal>=2&&flipped.length<validLabs.length)flipped=validLabs.slice();
   return {
     id:(typeof raw.id==="string"&&raw.id.trim())?raw.id.trim():def.id,
     grade:grade,
     age:age,
     goal:goal,
-    done:Number(raw.done)||0,
+    done:doneVal,
+    flipped:flipped,
     c2FirstScore:(raw.c2FirstScore!==undefined&&raw.c2FirstScore!==null&&raw.c2FirstScore!=="")?Number(raw.c2FirstScore):null,
     honestOk:typeof raw.honestOk==="boolean"?raw.honestOk:Object.keys(days).length>0,
     startDate:sd,
@@ -391,14 +400,66 @@ const FOOT='<footer>Nếu bắt gặp nội dung khiến bạn khó chịu, lo �
 
 function getAgeOk(age){return AGE_OK[age]||AGE_OK[15]}
 function ageText(age){return age===18?"Đủ 18 tuổi":age+" tuổi"}
-function flips(age){
+function flippedCount(){
+  return Array.isArray(S.flipped)?S.flipped.length:0;
+}
+function c1Unlocked(){
+  return flippedCount()>=LAB.length||S.done>=2;
+}
+function flips(age,trackFlip){
   const ok=getAgeOk(age||15);
   return '<div class="flips">'+LAB.map(l=>{
     const isC=l[0]==="C", isOk=ok.includes(l[0]);
     const cls=isC?"is-ban":(isOk?"is-ok":"is-no");
     const st=isC?"🚫 Cấm":(isOk?"✔ Phù hợp":"⛔ Vượt tuổi");
-    return `<div class="fl ${cls}" onclick="this.classList.toggle('on')"><div class="fi"><div class="ff">${l[0]}<small>${l[1]}</small><span class="st">${st}</span></div><div class="fb"><b>${l[0]} · ${st}</b><span>${l[2]}</span></div></div></div>`;
+    const seen=trackFlip&&Array.isArray(S.flipped)&&S.flipped.includes(l[0]);
+    return `<div class="fl ${cls} ${seen?"seen":""}" onclick="flipCard(this,'${l[0]}',${trackFlip?"true":"false"})"><div class="fi"><div class="ff">${l[0]}<small>${l[1]}</small><span class="st">${st}</span></div><div class="fb"><b>${l[0]} · ${st}</b><span>${l[2]}</span></div></div></div>`;
   }).join("")+"</div>";
+}
+function flipCard(el,code,trackFlip){
+  if(!el)return;
+  el.classList.toggle("on");
+  if(!trackFlip){snd.click();return}
+  if(!Array.isArray(S.flipped))S.flipped=[];
+  const wasUnlocked=c1Unlocked();
+  if(!S.flipped.includes(code)){
+    S.flipped.push(code);
+    el.classList.add("seen");
+    if(c1Unlocked()&&S.done<1)S.done=1;
+    save();
+    if(!wasUnlocked&&c1Unlocked()){
+      snd.ok();
+      trackStage(1);
+    }else{
+      snd.click();
+    }
+    updateC1UnlockUI();
+  }else{
+    snd.click();
+  }
+}
+function updateC1UnlockUI(){
+  const cnt=Math.min(LAB.length,flippedCount());
+  const unlocked=c1Unlocked();
+  const rem=Math.max(0,LAB.length-cnt);
+  const fp=$("#flipProg");
+  if(fp){
+    fp.className="flip-prog"+(unlocked?" ok":"");
+    fp.textContent=unlocked
+      ?"✔ Đã lật đủ 6/6 thẻ nhãn — Bạn đã mở khóa Chặng 2!"
+      :`🃏 Chạm vào từng thẻ nhãn để lật xem quy định chi tiết — Đã lật ${cnt}/${LAB.length} thẻ (cần lật đủ 6 thẻ để sang Chặng 2).`;
+  }
+  const btn=$("#c1NextBtn");
+  if(btn){
+    btn.disabled=!unlocked;
+    btn.textContent=unlocked
+      ?"Sang Chặng 2: Thực hành soi 10 phim ngắn AI →"
+      :`🔒 Lật đủ 6/6 thẻ nhãn để sang Chặng 2 (Còn thiếu ${rem} thẻ)`;
+  }
+  const pg=$("#c1Pager");
+  if(pg){
+    pg.innerHTML=pager("","", "Chặng 1/4", "Tiến tới Chặng 2", unlocked?"c2":null, "Lật đủ 6/6 thẻ nhãn trước");
+  }
 }
 
 function browserNoticeTop(openGuide){
@@ -640,23 +701,28 @@ function pickAge(a){
 function renderC1Body(){
   const age=S.age||15, ok=getAgeOk(age), no=["P","K","T13","T16","T18","C"].filter(x=>!ok.includes(x));
   const cb=$("#cb");if(!cb)return;
+  const cnt=Math.min(LAB.length,flippedCount()), unlocked=c1Unlocked(), rem=Math.max(0,LAB.length-cnt);
   cb.innerHTML=`
   <div class="card">
     <h3>Ranh giới độ tuổi của bạn (${ageText(age)})</h3>
     <div class="bar"><div class="y" style="flex:${ok.length}">${ok.join(" · ")}</div><div class="n" style="flex:${no.length}">⛔ ${no.join(" · ")}</div></div>
     <div class="legend"><span style="color:var(--ok)">✔ Xanh: Phù hợp</span><span style="color:var(--bad)">⛔ Đỏ: Vượt tuổi / Cấm</span></div>
   </div>
-  <p style="font-size:15.5px;font-weight:700;margin:12px 0 4px">Chạm vào từng thẻ nhãn để lật xem quy định chi tiết:</p>
-  ${flips(age)}
+  <div class="flip-prog ${unlocked?"ok":""}" id="flipProg">${unlocked
+    ?"✔ Đã lật đủ 6/6 thẻ nhãn — Bạn đã mở khóa Chặng 2!"
+    :`🃏 Chạm vào từng thẻ nhãn để lật xem quy định chi tiết — Đã lật ${cnt}/${LAB.length} thẻ (cần lật đủ 6 thẻ để sang Chặng 2).`}</div>
+  ${flips(age,true)}
   <div class="note">${NOTE}<br><span style="display:block;margin-top:6px;color:var(--mut)">🔒 Hệ thống ghi nhận ẩn danh tiến độ các chặng theo mã ${S.id} để phục vụ thống kê nghiên cứu.</span></div>
-  <button class="btn" onclick="navGo('c2')">Sang Chặng 2: Thực hành soi 10 phim ngắn AI →</button>
-  ${pager("","", "Chặng 1/4", "Tiến tới Chặng 2", "c2", "")}`;
+  <button class="btn" id="c1NextBtn" onclick="navGo('c2')" ${unlocked?"":"disabled"}>${unlocked
+    ?"Sang Chặng 2: Thực hành soi 10 phim ngắn AI →"
+    :`🔒 Lật đủ 6/6 thẻ nhãn để sang Chặng 2 (Còn thiếu ${rem} thẻ)`}</button>
+  <div id="c1Pager">${pager("","", "Chặng 1/4", "Tiến tới Chặng 2", unlocked?"c2":null, "Lật đủ 6/6 thẻ nhãn trước")}</div>`;
 }
 
 /* ===== CHẶNG 2: 10 PHIM MÔ PHỎNG & CHỈ LÀM LẠI CÂU SAI ĐỂ ĐẠT >= 7/10 ===== */
 let Q;
 function c2(){
-  if(!S.grade||!S.age){go("c1");return}
+  if(!S.grade||!S.age||!c1Unlocked()){go("c1");return}
   Q={i:0,cb:0,passedIds:{},wrong:[],list:SCENARIOS.slice(),lock:false,retryMode:false};
   q();
 }
@@ -1368,7 +1434,7 @@ function rules(){
   M.innerHTML=`
   <h2>6 mức nhãn &amp; Quy tắc bỏ túi</h2>
   <p style="font-size:15px;color:var(--mut);margin-top:0">Đang hiển thị màu phù hợp với ${ageText(age)} (chạm thẻ để lật):</p>
-  ${flips(age)}
+  ${flips(age,false)}
   <div class="card">
     <h3>7 nhóm tiêu chí cần soi nhanh</h3>
     <p>${CRITERIA.map((x,i)=>`${i+1}. ${x}`).join("<br>")}</p>
