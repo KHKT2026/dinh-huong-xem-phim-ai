@@ -35,6 +35,12 @@ p{line-height:1.58;margin:6px 0;font-size:16px}
 .zalo-warn{background:#FEE2E2;border:1.5px solid #F87171;color:#991B1B;border-radius:10px;padding:8px 10px;font-size:14px;margin:6px 0 8px;line-height:1.45}
 .copy-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;border:1.5px solid #D97706;background:#fff;color:#92400E;border-radius:11px;padding:10px 12px;font-size:14.5px;font-weight:700;cursor:pointer;margin:4px 0 6px}
 .copy-btn.ok{border-color:#059669;background:#ECFDF5;color:#065F46}
+.code-link-box{background:#fff;border:1.5px solid #FCD34D;border-radius:12px;padding:10px 11px;margin:8px 0 6px;color:#78350F}
+.code-link-row{display:flex;gap:7px;margin-top:6px}
+.code-link-in{flex:1;min-width:0;border:1.5px solid #D97706;border-radius:10px;padding:8px 10px;font-size:15px;font-weight:700;text-transform:uppercase;color:#1E293B;background:#FFFDF7}
+.code-link-in:focus{outline:none;border-color:#4F46E5}
+.code-link-btn{border:0;border-radius:10px;background:#4F46E5;color:#fff;font-size:13.5px;font-weight:700;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.code-link-st{font-size:13px;line-height:1.42;margin-top:6px;min-height:18px;color:#92400E}
 .guide{background:#fff;border:1.5px solid #FCD34D;color:#78350F;border-radius:12px;padding:10px 12px;font-size:14.5px;line-height:1.55;margin:6px 0 0}
 .guide summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-size:14.5px;color:#92400E}
 .guide summary::-webkit-details-marker{display:none}
@@ -361,6 +367,82 @@ function fallbackCopy(text,cb){
   }catch(e){alert("Link trang web: "+text);}
 }
 
+function codeLinkBoxHtml(prefix){
+  const inpId=prefix+"_codeIn", stId=prefix+"_codeSt";
+  return `
+  <div class="code-link-box">
+    <div style="font-size:14px;line-height:1.48">Nếu hôm qua bạn đã làm trên Zalo và có lưu lại mã cũ (VD: HS-4016), hãy nhập mã vào đây trước rồi bấm Liên kết mã để kéo lại dữ liệu cũ và gộp chung một mã duy nhất (không làm 2 mã). Nếu chưa có mã cũ thì giữ nguyên mã hiện tại.</div>
+    <div class="code-link-row">
+      <input class="code-link-in" id="${inpId}" type="text" maxlength="7" placeholder="VD: HS-4016" value="" oninput="this.value=this.value.toUpperCase()">
+      <button class="code-link-btn" onclick="linkSavedCode('${inpId}','${stId}',this)">🔗 Liên kết mã</button>
+    </div>
+    <div class="code-link-st" id="${stId}"></div>
+  </div>`;
+}
+
+async function linkSavedCode(inpId, stId, btn){
+  const inp=$("#"+inpId), st=$("#"+stId);
+  if(!inp)return;
+  const rawCode=String(inp.value||"").trim().toUpperCase();
+  if(!/^HS-\d{4}$/.test(rawCode)){
+    if(st)st.textContent="Vui lòng nhập đúng định dạng mã HS-XXXX (ví dụ: HS-4016).";
+    snd.bad();
+    return;
+  }
+  if(rawCode===S.id){
+    if(st)st.textContent="Mã "+rawCode+" đang là mã hiện tại trên trình duyệt này.";
+    return;
+  }
+  const prevDays=Object.assign({},S.days||{});
+  if(btn){btn.disabled=true;btn.textContent="Đang liên kết...";}
+  if(st)st.textContent="Đang kiểm tra và đồng bộ dữ liệu của mã "+rawCode+"...";
+
+  let profile=null;
+  if(!DEMO){
+    try{
+      const r=await fetch(API_URL+"?code="+encodeURIComponent(rawCode));
+      const j=await r.json();
+      if(j&&j.status==="ok"&&j.profile)profile=j.profile;
+    }catch(e){}
+  }
+
+  S.id=rawCode;
+  S.startDate=CHALLENGE_START;
+  if(profile&&profile.found){
+    if(profile.grade&&GR[Number(profile.grade)])S.grade=Number(profile.grade);
+    if(profile.age&&AGE_OK[Number(profile.age)])S.age=Number(profile.age);
+    if(profile.goal&&Number(profile.goal)>=5&&Number(profile.goal)<=180)S.goal=Number(profile.goal);
+    if(profile.c2FirstScore!==null&&profile.c2FirstScore!==undefined&&(S.c2FirstScore===null||S.c2FirstScore===undefined)){
+      S.c2FirstScore=Number(profile.c2FirstScore);
+    }
+    if(profile.honestOk)S.honestOk=true;
+    if(Number(profile.done)>Number(S.done))S.done=Number(profile.done);
+    const mergedDays=Object.assign({},profile.days||{});
+    Object.keys(prevDays).forEach(k=>{
+      if(prevDays[k]&&!mergedDays[k])mergedDays[k]=prevDays[k];
+    });
+    S.days=mergedDays;
+    if(Object.keys(mergedDays).length>0&&S.done<4)S.done=4;
+    if(S.done>=2&&S.flipped.length<LAB.length)S.flipped=LAB.slice();
+    save();
+    trackStage(Math.max(1,Number(S.done)||1),{camKetC4:Boolean(S.honestOk),soNgayDaLuu:tot().doneDays});
+    snd.ok();
+    if(st)st.textContent="✓ Đã liên kết thành công mã "+rawCode+" và khôi phục tiến độ đã lưu!";
+    setTimeout(()=>go(S.done>=3&&S.goal?"home":S.done>=2?"c3":"c1"),450);
+  }else{
+    const hasLocalDays=Object.keys(prevDays).length>0;
+    if(hasLocalDays){
+      S.days=prevDays;
+      if(S.done<4)S.done=4;
+    }
+    save();
+    trackStage(Math.max(1,Number(S.done)||1),{camKetC4:Boolean(S.honestOk),soNgayDaLuu:tot().doneDays});
+    snd.ok();
+    if(st)st.textContent="✓ Đã chuyển sang mã "+rawCode+" và đồng bộ dữ liệu lên hệ thống.";
+    setTimeout(()=>go(view||"c1"),450);
+  }
+}
+
 /* ===== ÂM THANH ===== */
 let AC,mute=false;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended"){try{AC.resume()}catch(e){}}return AC}
@@ -475,6 +557,7 @@ function browserNoticeTop(openGuide){
       <li>Không dùng trình duyệt trong Zalo hay tab Ẩn danh (đóng lại sẽ mất tiến độ và phải bắt đầu lại từ Ngày 1).</li>
     </ul>
     <button class="copy-btn" onclick="copyPageLink(this)">📋 Sao chép link web để mở trên Safari / Chrome</button>
+    ${codeLinkBoxHtml("top")}
     <details class="guide" ${openGuide?"open":""}>
       <summary><span>📖 Xem cách lưu link nhanh trên Safari / Chrome</span><span>▾</span></summary>
       <ol>
@@ -1001,7 +1084,7 @@ function loadDayState(d){
   }
 }
 function home(){
-  if(!S.goal){go("c3");return}
+  if(!S.goal||S.done<3){go(S.done>=2?"c3":"c1");return}
   ensureStartDate();
   lockMsg="";
   loadDayState(nextDay());
@@ -1056,9 +1139,10 @@ function draw(){
   const miniSaveBar=`
   <div class="browser-mini">
     <div class="mini-top">
-      <span>📌 Nhớ lưu link trên Safari / Chrome (không dùng Zalo hay tab Ẩn danh) để giữ mã ${S.id} suốt 5 ngày.</span>
+      <span>📌 Hãy mở trên Safari / Chrome (không dùng Zalo hay tab Ẩn danh) và lưu lại link để giữ mã ${S.id} suốt 5 ngày (10/12–14/12).</span>
       <button onclick="copyPageLink(this)">📋 Chép link</button>
     </div>
+    ${codeLinkBoxHtml("c4")}
   </div>`;
 
   const statsCard=`
